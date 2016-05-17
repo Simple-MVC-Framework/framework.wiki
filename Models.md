@@ -1,4 +1,3 @@
-### Models
 Models control the data source, they are used for collecting and issuing data, this could be a remote service, as XML, JSON or using a database to get and fetch records.
 
 A Model is structured like a controller; it's a class. The model needs to extend the parent Model. Like a controller the constructor needs to call the parent construct in order to gain access to its properties and methods.
