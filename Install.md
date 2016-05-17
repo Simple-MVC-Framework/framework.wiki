@@ -6,7 +6,7 @@ Install from terminal now by using:
 composer create-project nova-framework/framework foldername -s dev
 ```
 
-The foldername is the desired folder to be created.
+The folder name is the desired folder to be created.
 
 # Install Manually
 
@@ -14,8 +14,8 @@ Option 1 - files above document root:
 
 * place the contents of public into your public folder (.htaccess and index.php)
 * navigate to your project in terminal and type composer install to initiate the composer install.
-* edit public/.htaccess set the rewritebase if running on a sub folder otherwise a single / will do.
-* edit app/Config.example.php change the SITEURL and DIR constants. the DIR path this is relative to the project url for example / for on the root or /foldername/ when in a folder. Also change other options as desired. Rename file as Config.php
+* edit public/.htaccess set the rewritebase if running on a subfolder otherwise a single / will do.
+* edit app/Config.example.php change the SITEURL and DIR constants. the DIR path this is relative to the project URL for example / for on the root or /foldername/ when in a folder. Also, change other options as desired. Rename file as Config.php
 
 Option 2 - everything inside your public folder
 
@@ -30,8 +30,8 @@ define('PUBLICDIR', realpath(__DIR__).'/');
 define('ROOTDIR', realpath(__DIR__).'/');
 ````
 
-* edit .htaccess set the rewritebase if running on a sub folder otherwise a single / will do.
-* edit system/Core/Config.example.php change the SITEURL and DIR constants. the DIR path this is relative to the project url for example / for on the root or /foldername/ when in a folder. Also change other options as desired. Rename file as Config.php
+* edit .htaccess set the rewritebase if running on a subfolder otherwise a single / will do.
+* edit system/Core/Config.example.php change the SITEURL and DIR constants. the DIR path this is relative to the project URL for example / for on the root or /foldername/ when in a folder. Also, change other options as desired. Rename file as Config.php
 
 ---
 
@@ -129,10 +129,10 @@ Finally, find your hosts file and add:
 127.0.0.1       testproject.dev
 ````
 
-You should then have a virtual host set up, and in your web browser, you can navigate to testproject.dev to see what you are working on.
+You should then have a virtual host setup, and in your web browser, you can navigate to testproject.dev to see what you are working on.
 
 ---
 
-This has been tested with php 5.6 and php 7 please report any bugs.
+This has been tested with PHP 5.6 and PHP 7 please report any bugs.
 
 See complete [Change Log](http://novaframework.com/documentation/v3/overview-change-log)
