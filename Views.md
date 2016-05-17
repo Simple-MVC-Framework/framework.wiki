@@ -1,10 +1,10 @@
-Views are the visual side of the Nova, they are the html output of the pages. All views are located in the views folder. The actual views can be located directly inside the views folder or in a sub folder, this helps with organising your views.
+Views are the visual side of the Nova, they are the HTML output of the pages. All views are located in the views folder. The actual views can be located directly inside the views folder or in a sub folder, this helps with organising your views.
 
 Views are called from controllers once called they act as included files outputting anything inside of them. They have access to any data passed to them from a data array.
 
 The render method is used to include a view file, the method expects the path to the view. Optionally an array can be passed.
 
-The renderTemplate is almost the same except its use is for including templates, useful for including header and footer files for your application's design. The template defined inside the **TEMPLATE** constant is used by default but passing a third parameter to renderTemplate containing a string can be used to use a different template folder.
+The renderTemplate is almost the same except its use is for including templates, useful for including header and footer files for your application's design. The template defined inside the **TEMPLATE** constant is used by default but passing the third parameter to renderTemplate containing a string can be used to use a different template folder.
 
 For example, calling an email template can be done like this:
 
@@ -28,7 +28,7 @@ A view can be set inside a method, an array can optionally be created and passed
 
 ## Inside a view
 
-Views are normal php files they can contain php and html, as such any php logic can be used inside a view though it's recommended to use only simple logic inside a view anything more complex is better suited inside a controller.
+Views are normal PHP files, they can contain PHP and HTML, as such any PHP logic can be used inside a view though it's recommended to use only simple logic inside a view anything more complex is better suited inside a controller.
 
 An example of a view; looping through an array and outputting its contents:
 
@@ -63,7 +63,7 @@ To note that the third parameter of the **View::fetch()** is an optional Module 
 
 Using this new method permit even to use an alternative rendering style, using Layouts.
 
-In other hand, this pull-request introduce a simple and non-invasive post-processing support into Controllers execution, having a new Method, called '**after**', which is automatically executed when the current Action return a value different of null or boolean.
+In another hand, this pull-request introduce a simple and non-invasive post-processing support into Controllers execution, having a new Method, called '**after**', which is automatically executed when the current Action return a value different of null or boolean.
 
 This post processing ability can be very useful in the **RESTful** Controllers, for example doing:
 
@@ -96,7 +96,7 @@ public function after($data)
 }
 ```
 
-Also, this post processing can be very useful when it is used a Layout style rendering, to not write again and again the same triplets; as in example:
+Also, this post-processing can be very useful when it is used a Layout style rendering, to not write again and again the same triplets; as in example:
 
 ````php
 public function index()
@@ -127,13 +127,13 @@ public function after($data)
 }
 ```
 
-To note that the returned value of the current Action is passed to post-processing method as parameter and that this pull-request have no impact to current API of the framework.
+To note that the returned value of the current Action is passed to post-processing method as a parameter and that this pull-request have no impact to current API of the framework.
 
 Alternative **View/Layout** options:
 
 ### Basic Commands
 
-While the actual **Core\View** methods are static and they should called independently, the new API works with View instances, then we should build them. We have two methods at disposition, for standard Views and Templated one. An combined usage example is presented below:
+While the actual **Core\View** methods are static and they should call independently, the new API works with View instances, then we should build them. We have two methods of disposition, for standard Views and Templated one. A combined usage example is presented below:
 
 ````php
 View::make('Welcome/SubPage')
@@ -151,7 +151,7 @@ View::makeTemplate('default')
     ->display();
 ```
 
-Probably you'll notice that we passed the first View instance (**$page**) as is to second one. That will make it to be automatically fetched to **$content** variable, on final rendering. Also, you will notice that the View Methods can be chained.
+Probably you'll notice that we passed the first View instance (**$page**) as is to second one. That will make it be automatically fetched to **$content** variable, on final rendering. Also, you will notice that the View Methods can be chained.
 
 The data can be passed to a View instance in diverse ways. The following commands are equivalent:
 
@@ -179,7 +179,7 @@ $view = View::make('foo')->nest('footer', 'Partials/Footer');
 $view = View::make('foo')->with('footer', View::make('Partials/Footer'));
 ```
 
-To note that nesting assume that the nested View instance is a Standard View, not a Template one.
+To note that nesting assumes that the nested View instance is a Standard View, not a Template one.
 
 There is also a new **shares()** method, similar with actual **share()** but working for instances.
 
@@ -209,7 +209,7 @@ Then is enough for a usual template-based rendering to have a command like:
 return View::make('Welcome/SubPage', $data)->shares('title', $title);
 ```
 
-Every Controller have now the ability to specify its Template and Layout, as following:
+Every Controller has now the ability to specify its Template and Layout, as following:
 
 ````php
 class Welcome extends Controller
@@ -347,9 +347,9 @@ Response::adHeader($header);
 
 **Why you moved the Header associated methods from Core\View to Helpers\Response?**
 
-In my opinion, a View is just an abstraction of the Page Content, NOT being even complete without additional Template header and footer, or layout, which decides the overall Theme. Why it should send HTTP Headers? That's the job of a Response.
+In my opinion, a View is just an abstraction of the Page Content, NOT being even complete without additional Template header and footer, or layout, which decides the overall Theme. Why should it send HTTP Headers? That's the job of a Response.
 
-In other hand, the Headers support into **Helpers\Response** exists since its creation, being a Class imported from NovaIgniter (the 3.0-branch), together with the Routing.
+In another hand, the Headers support into **Helpers\Response** exists since its creation, being a Class imported from NovaIgniter (the 3.0-branch), together with the Routing.
 
 Then, I just preserved the existing API while calling the 'right' commands, in my opinion, from the (HTTP) Response.
 
@@ -363,4 +363,4 @@ $view = View::make($path, $data, $module);
 echo $view;
 ```
 
-That's a expected behavior, a Core\View instance having the ability to automatically execute a fetch while casting it as string.
+That's an expected behavior, a Core\View instance having the ability to automatically execute a fetch while casting it as a string.
