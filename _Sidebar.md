@@ -23,8 +23,8 @@
 * [[RedirectTo]]
 
 **Helpers**
-* [[FastCache]]
 * [[Helpers Overview]]
+* [[FastCache]]
 * [[Assets]]
 * [[Captcha with Raincaptcha]]
 * [[Cookie]]
