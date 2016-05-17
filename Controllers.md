@@ -2,13 +2,13 @@ Controllers are the bread and butter of the framework they control when a model 
 
 A method can be used for telling a view to show a page or outputting a data stream such as XML or a JSON array. Put simply they are the logic behind your application.
 
-Controllers can be placed in sub folders relative to the root of the Controllers folder, each class located in sub folders must have it's own namespace to for instance a sub folder called Admin and a class called Users should have a namespace of **App\Controllers\Admin**
+Controllers can be placed in subfolders relative to the root of the Controllers folder, each class located in subfolders must have its own namespace to for instance a subfolder called Admin and a class called Users should have a namespace of **App\Controllers\Admin**
 
-Controllers are created inside the **app/Controllers** folder. To create a controller, create a new file, the convention is to StudlyCaps without any special characters or spaces. Each word of the filename should start with a capital letter. For instance: **AddOns.php**.
+Controllers are created inside the **app/Controllers** folder. To create a controller, create a new file, the convention is to **StudlyCaps** without any special characters or spaces. Each word of the filename should start with a capital letter. For instance: **AddOns.php**.
 
 Controllers will always use a namespace of **App\Controllers**, if the file is directly located inside the controllers folder. If the file is in another folder that folder name should be part of the name space.
 
-For instance a controller called blog located in **app/Controllers/Blog** would have a namespace of **App\Controllers\Blog**
+For instance, a controller called blog located in **app/Controllers/Blog** would have a namespace of **App\Controllers\Blog**
 
 Controllers need to use the main Controller; they extend it, the syntax is:
 ````php
@@ -22,7 +22,7 @@ class Welcome extends Controller
 }
 ```
 
-Also the view class is needed to include view files you can either call the namespace then the view:
+Also, the view class is needed to include view files you can either call the namespace then the view:
 
 Create an alias:
 ````php
