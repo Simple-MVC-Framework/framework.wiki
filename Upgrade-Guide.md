@@ -30,19 +30,19 @@ public function __construct()
 
 ## Views
 
-Views like classes should have filenames starting with a capital letter for both the directory and the file, for instance welcome/index.php becomes Welcome/Index.php.
+Views like classes should have filenames starting with a capital letter for both the directory and the file, for instance, welcome/index.php becomes Welcome/Index.php.
 
 ````php
 View::render('Welcome/Index', $data);
 ```
 
-## Loading Images, css, js and assets
+## Loading Images, CSS, js, and assets
 
 Nova has been designed to live above the document root as such images and other assets cannot be called directly instead they need to be routed from Nova, this is done by calling Url::resourcePath().
 
-By default this will return the path to the assets folder, place general assets in there. For theme files place them inside the Theme/Assets directory and call them by using Url::templatePath() this loads the path to the default template.
+By default, this will return the path to the assets folder, place general assets in there. For theme files place them inside the Theme/Assets directory and call them by using Url::templatePath() this will load the path to the default template.
 
-Make use of the Assets helper to load the css files:
+Make use of the Assets helper to load the CSS files:
 ````php
 Assets::css([
     'https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/css/bootstrap.min.css',
