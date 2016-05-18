@@ -10,8 +10,11 @@ Create an alias:
 
 ````php
 use Helpers\RainCaptcha;
-To use the class create a new instance, this can then be used to generate a captcha image using ->getImage().
+```
 
+To use the class create a new instance, this can then be used to generate a captcha image using **->getImage()**.
+
+````php
 $rainCaptcha = new RainCaptcha();
 
 <img id="captchaImage" src="<?php echo $rainCaptcha->getImage(); ?>" />
