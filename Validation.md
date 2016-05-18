@@ -35,4 +35,3 @@ if ($validator->passes()) {
     echo '<pre>' .var_export($errors, true) .'</pre>';
 }
 ```
-Also, this pull request introduces optimizations into **Language System** and framework-wide functions.
