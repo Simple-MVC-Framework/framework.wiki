@@ -1,6 +1,6 @@
-The idea behind Events is the ability to send data, as parameters, to interested Listeners and call them when an Event happen. The Listeners could be a Closure or static Class Method.
+The idea behind Events is the ability to send data, as parameters, to interested Listeners and call them when an Event happens. The Listeners could be a Closure or a static Class Method.
 
-To note that the **Events\Dispatcher** does not instantiate a Listener's Class, then the called method is a must to be static.
+To note that if the **Events\Dispatcher** does not instantiate a Listener's Class, then the called method must be static.
 
 Its usage is simple; first, we have to register a Listener, adding:
 
@@ -25,7 +25,7 @@ class Test
 }
 ```
 
-Then, when is need, we could fire the Event:
+Then, when the payload is needed, we would fire the Event:
 
 ````php
 // Prepare the Event payload.
@@ -36,6 +36,8 @@ $payload = array(
 // Fire the Event 'test'.
 Event::fire('test', $payload);
 ```
+
+## Queued Events
 
 The Queued Events is a method to add a number of Events to a Queue, then firing them together, flushing the Queue. E.g
 
@@ -49,7 +51,11 @@ Event::queue('test', array('This is the Third Event'));
 Event::flush('test');
 ```
 
-The new method **Events\Dispatcher@until** is about firing a Event until first Listener returns a valid and non-null response, which will be returned. Its usage is simple:
+### until() Method
+
+The new method **Events\Dispatcher@until** is about not firing an Event until the first Listener returns a valid and non-null response. 
+
+Its usage is simple:
 
 ````php
 $response = Event::until('testing', $payload);
