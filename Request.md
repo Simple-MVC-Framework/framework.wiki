@@ -1,0 +1,30 @@
+The request helper is used to detecting the type of request and getting the request.
+
+````php
+Request::getMethod()
+```
+Returns either GET or POST, depending if a $_GET request or a $_POST request has happended.
+````php
+Request::post($key)
+```
+Returns the post key
+````php
+Request::get($key)
+```
+Returns the get key
+````php
+Request::files($key)
+```
+Returns the file key
+````php
+Request::isAjax()
+```
+Detect if the request is a ajax request.
+````php
+Request::isPost()
+```
+Detect if the request is a post request.
+````php
+Request::isGet()
+```
+Detect if the request is a get request.
