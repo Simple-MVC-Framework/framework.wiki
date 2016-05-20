@@ -5,10 +5,10 @@
 * [[Install]]
 
 **The Basics**
-* [[Controllers]]
 * [[Models]]
-* [[Database API]]
 * [[Views]]
+* [[Controllers]]
+* [[Database API]]
 * [[Config]]
 * [[Routes]]
 * [[Route Filters]]
@@ -19,8 +19,9 @@
 * [[Auth system]]
 * [[Languages]]
 * [[CLI Console]]
-* [[Response]]
 * [[RedirectTo]]
+* [[Request]]
+* [[Response]]
 * [[Validation]]
 
 **Helpers**
@@ -40,7 +41,6 @@
 * [[Pagination]]
 * [[Password]]
 * [[PHPMailer]]
-* [[Request]]
 * [[Reserved Words]]
 * [[Sessions]]
 * [[SimpleCurl]]
