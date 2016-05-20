@@ -17,6 +17,10 @@ Request::get($key)
 ```
 Returns the get key.
 ````php
+Request::server($key)
+```
+Returns the server key.
+````php
 Request::headers($key)
 ```
 Returns the HTTP Request Headers key.
