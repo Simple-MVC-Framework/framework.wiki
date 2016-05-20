@@ -1,4 +1,4 @@
-The request helper is used to detecting the type of request and getting the request.
+The **Core/Request** class is used for detecting the type of request and retrieving the request.
 
 ````php
 Request::getMethod()
@@ -11,23 +11,23 @@ Returns the client's IP Address.
 ````php
 Request::post($key)
 ```
-Returns the post key
+Returns the post key.
 ````php
 Request::get($key)
 ```
-Returns the get key
+Returns the get key.
 ````php
 Request::headers($key)
 ```
-Returns the HTTP Request Headers key
+Returns the HTTP Request Headers key.
 ````php
 Request::files($key)
 ```
-Returns the file key
+Returns the file key.
 ````php
 Request::put($key)
 ```
-Returns the put key
+Returns the put key.
 ````php
 Request::isAjax()
 ```
