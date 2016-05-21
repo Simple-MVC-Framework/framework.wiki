@@ -21,6 +21,7 @@
 * [[CLI Console]]
 * [[RedirectTo]]
 * [[Request]]
+* [[Input]]
 * [[Response]]
 * [[Validation]]
 
