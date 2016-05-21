@@ -30,3 +30,29 @@ Check to see if there is an input key.
 $username = Input::get('username');
 ```
 Retrieve the input key and the value associated with that key.
+
+## Example usage in conjuction with the [[Validation]] Class
+
+````php
+use Validator;
+use Input;
+
+$rules = array(
+    'username' => 'required|min:3|max:50|alpha_dash|unique:users',
+    'password' => 'required|between:4,30',
+    'email'    => 'required|email|max:100|unique:users',
+);
+
+// Collect all input data - i.e. $_POST and $_FILES, for a POST Request
+$data = Input::all();
+
+$validator = Validator::make($data, $rules);
+
+if ($validator->passes()) {
+    // Do something shiny, the input data is perfect.
+} else {
+    $errors = $validator->errors()->all();
+
+    // Do something nasty, because the data is wrong.
+}
+```
