@@ -5,7 +5,7 @@ To use it navigate to the project in your command line/terminal then type **php 
 Typing just **'php nova'** will give this output:
 
 ````
-Nova Framework Command Line Interface for v3.0 version 1.0.0
+Nova Framework Command Line Interface for v3.0 version 1.1.0
 
 Usage:
   command [options] [arguments]
@@ -24,6 +24,7 @@ Available commands:
   list             Lists commands
   make
   make:controller  Create a controller
+  make:key         Generate an encryption key for the config file
   make:model       Create a model
 ```
 
@@ -44,3 +45,12 @@ php nova make:model lists getAll add edit delete
 ```
 
 This will create a controller called Lists with 4 methods.
+
+## Generate an Encryption Key
+To genereate an encryption key for **app/Config.php**, type in the following:
+
+````
+php nova make:key
+```
+
+This will generate a 32 character alpha-numeric key.
