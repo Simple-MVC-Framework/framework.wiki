@@ -27,7 +27,6 @@
 
 **Helpers**
 * [[Helpers Overview]]
-* [[FastCache]]
 * [[Assets]]
 * [[Captcha with Raincaptcha]]
 * [[Cookie]]
@@ -36,6 +35,7 @@
 * [[Database]]
 * [[Date]]
 * [[Document]]
+* [[FastCache]]
 * [[GeoCode]]
 * [[Hooks]]
 * [[Number]]
