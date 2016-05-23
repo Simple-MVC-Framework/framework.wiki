@@ -199,3 +199,60 @@ DB::table('users')
     ->leftJoin('posts', 'users.id', '=', 'posts.user_id')
     ->get();
 ```
+
+## Aggregates
+
+The query builder also provides a variety of aggregate methods, such as `count`, `max`, `min`, `avg`, and `sum`.
+
+### Using Aggregate Methods
+````php
+$users = DB::table('users')->count();
+
+$price = DB::table('orders')->max('price');
+
+$price = DB::table('orders')->min('price');
+
+$price = DB::table('orders')->avg('price');
+
+$total = DB::table('users')->sum('votes');
+```
+
+## Raw Expressions
+
+Sometimes you may need to use a raw expression in a query. These expressions will be injected into the query as strings, so be careful not to create any SQL injection points! To create a raw expression, you may use the `DB::raw` method:
+
+### Using A Raw Expression
+````php
+$users = DB::table('users')
+    ->select(DB::raw('count(*) as user_count, status'))
+    ->where('status', '<>', 1)
+    ->groupBy('status')
+    ->get();
+```
+
+## Inserts
+
+### Inserting Records Into A Table
+````php
+DB::table('users')->insert(
+    array('email' => 'john@example.com', 'votes' => 0)
+);
+```
+
+### Inserting Records Into A Table With An Auto-Incrementing ID
+If the table has an auto-incrementing id, use `insertGetId` to insert a record and retrieve the id:
+````php
+$id = DB::table('users')->insertGetId(
+    array('email' => 'john@example.com', 'votes' => 0)
+);
+```
+**Note:** When using PostgreSQL the `insertGetId` method expects the auto-incrementing column to be named "id".
+
+### Inserting Multiple Records Into A Table
+````php
+DB::table('users')->insert(array(
+    array('email' => 'daniel@example.com', 'votes' => 0),
+    array('email' => 'taylor@example.com', 'votes' => 0),
+));
+```
+
