@@ -256,3 +256,53 @@ DB::table('users')->insert(array(
 ));
 ```
 
+## Updates
+
+### Updating Records In A Table
+````php
+DB::table('users')
+    ->where('id', 1)
+    ->update(array('votes' => 1));
+```
+
+### Incrementing or decrementing a value of a column
+````php
+DB::table('users')->increment('votes');
+
+DB::table('users')->increment('votes', 5);
+
+DB::table('users')->decrement('votes');
+
+DB::table('users')->decrement('votes', 5);
+```
+You may also specify additional columns to update:
+````php
+DB::table('users')->increment('votes', 1, array('name' => 'John'));
+```
+
+## Deletes
+
+### Deleting Records In A Table
+````php
+DB::table('users')->where('votes', '<', 100)->delete();
+```
+
+### Deleting All Records From A Table
+````php
+DB::table('users')->delete();
+```
+
+### Truncating A Table
+````php
+DB::table('users')->truncate();
+```
+
+## Unions
+
+The query builder also provides a quick way to "union" two queries together:
+````php
+$first = DB::table('users')->whereNull('first_name');
+
+$users = DB::table('users')->whereNull('last_name')->union($first)->get();
+```
+The `unionAll` method is also available, and has the same method signature as `union`.
