@@ -1,6 +1,6 @@
 Recently added an improved Database API, including a **QueryBuilder** and a simple but powerful Model, everything living in the namespace **'\Database\'** for isolation reasons.
 
-To note that this new Database API doesn't replace any of existing classes, the actual **Core\Model** and **Helpers\Database** remaining untouched. Then an end-user can choose which Database API is used in their application, with the only condition to not use both of them simultaneous, which will duplicate the Database connections.
+To note that this new Database API doesn't replace any of existing classes, the actual **Core\Model** and **Helpers\Database** remain untouched. The end-user can choose which Database API is used in their application, with the only condition to not use both of them simultaneously, which will duplicate the Database connections.
 
 Then new API is structured on three levels.
 
@@ -28,7 +28,7 @@ $data = DB::select("SELECT * FROM {$prefix}users");
 
 Commands for **insert/update/delete** are available.
 
-To note that the **Database\Connection** fetch the data into objects or array of objects.
+To note that the **Database\Connection** fetches the data into objects or an array of objects.
 
 The second level is represented by a very simple but powerful **QueryBuilder**, which permits commands like:
 
@@ -40,7 +40,7 @@ $users = DB::table('users')->get();
 $users = DB::table('users')->where('role', '=', 'admin')->get();
 ```
 
-The third level is represented by a simple, yet powerful, Model, which use the Database\Connection instead of 
+The third level is represented by a simple, yet powerful, Model, which uses the Database\Connection, instead of 
 
 ````php
 Helpers\Database.
@@ -82,4 +82,120 @@ $model = new Users();
 $query = $model->newQuery();
 
 $users = $query->where('role', '=', 'admin')->get();
+```
+
+## Selects
+
+### Retrieving All Rows From A Table
+````php
+$users = DB::table('users')->get();
+
+foreach ($users as $user)
+{
+    var_dump($user->name);
+}
+```
+
+### Retrieving A Single Row From A Table
+````php
+$user = DB::table('users')->where('name', 'John')->first();
+
+var_dump($user->name);
+```
+
+### Retrieving A Single Column From A Row
+````php
+$name = DB::table('users')->where('name', 'John')->pluck('name');
+```
+
+### Retrieving A List Of Column Values
+````php
+$roles = DB::table('roles')->lists('title');
+```
+This method will return an array of role titles. You may also specify a custom key column for the returned array:
+````php
+$roles = DB::table('roles')->lists('title', 'name');
+```
+
+### Specifying A Select Clause
+````php
+$users = DB::table('users')->select('name', 'email')->get();
+
+$users = DB::table('users')->distinct()->get();
+
+$users = DB::table('users')->select('name as user_name')->get();
+```
+
+### Using Where Operators
+````php
+$users = DB::table('users')->where('votes', '>', 100)->get();
+```
+
+### Or Statements
+````php
+$users = DB::table('users')
+    ->where('votes', '>', 100)
+    ->orWhere('name', 'John')
+    ->get();
+```
+
+### Using Where Between
+````php
+$users = DB::table('users')
+    ->whereBetween('votes', array(1, 100))->get();
+```
+
+### Using Where Not Between
+````php
+$users = DB::table('users')
+    ->whereNotBetween('votes', array(1, 100))->get();
+```
+
+### Using Where In With An Array
+````php
+$users = DB::table('users')
+    ->whereIn('id', array(1, 2, 3))->get();
+
+$users = DB::table('users')
+    ->whereNotIn('id', array(1, 2, 3))->get();
+```
+
+### Using Where Null To Find Records With Unset Values
+````php
+$users = DB::table('users')
+    ->whereNull('updated_at')->get();
+```
+
+### Order By, Group By, And Having
+````php
+$users = DB::table('users')
+    ->orderBy('name', 'desc')
+    ->groupBy('count')
+    ->having('count', '>', 100)
+    ->get();
+```
+
+### Offset & Limit
+````php
+$users = DB::table('users')->skip(10)->take(5)->get();
+```
+
+## Joins
+
+The query builder may also be used to write join statements. Take a look at the following examples:
+
+### Basic Join Statement
+````php
+DB::table('users')
+    ->join('contacts', 'users.id', '=', 'contacts.user_id')
+    ->join('orders', 'users.id', '=', 'orders.user_id')
+    ->select('users.id', 'contacts.phone', 'orders.price')
+    ->get();
+```
+
+### Left Join Statement
+````php
+DB::table('users')
+    ->leftJoin('posts', 'users.id', '=', 'posts.user_id')
+    ->get();
 ```
