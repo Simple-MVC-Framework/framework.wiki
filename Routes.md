@@ -94,39 +94,23 @@ Router::group(['prefix' => 'admin', 'namespace' => 'App\Controllers\Admin'], fun
     Router::match('get',            'users/(:any)/edit', 'Users@edit');
     Router::match(['put', 'patch'], 'users/(:any)',      'Users@update');
     Router::match('delete',         'users/(:any)',      'Users@destroy');
-
-    Router::match('get',            'categories',             'Categories@index');
-    Router::match('get',            'categories/create',      'Categories@create');
-    Router::match('post',           'categories',             'Categories@store');
-    Router::match('get',            'categories/(:any)',      'Categories@show');
-    Router::match('get',            'categories/(:any)/edit', 'Categories@edit');
-    Router::match(['put', 'patch'], 'categories/(:any)',      'Categories@update');
-    Router::match('delete',         'categories/(:any)',      'Categories@destroy');
-
-    Router::match('get',            'articles',             'Articles@index');
-    Router::match('get',            'articles/create',      'Articles@create');
-    Router::match('post',           'articles',             'Articles@store');
-    Router::match('get',            'articles/(:any)',      'Articles@show');
-    Router::match('get',            'articles/(:any)/edit', 'Articles@edit');
-    Router::match(['put', 'patch'], 'articles/(:any)',      'Articles@update');
-    Router::match('delete',         'articles/(:any)',      'Articles@destroy');
 });
 ```
+Where the prefix **admin** will turn the route **users/create** into **admin/users/create** and the namespace **App\Controllers\Admin** will prepend onto **Users@create**, turning into **App\Controllers\Admin\Users@create**
 
 ### Router::resource()
 
 The **Router::resource()** method introduces the ability to write the group of resourceful routes, with the following specifications:
 
-````
-HTTP Method         Route               Controller Method
-GET                 /photo              index
-GET                 /photo/create       create
-POST                /photo              store
-GET                 /photo/(:any)       show
-GET                 /photo/(:any)/edit  edit
-PUT/PATCH           /photo/(:any)       update
-DELETE              /photo/(:any)       destroy
-```
+|HTTP Method|Route|Controller Method|
+|---|---|---|
+|GET|/photo|index|
+|GET|/photo/create|create|
+|POST|/photo|store|
+|GET|/photo/(:any)|show|
+|GET|/photo/(:any)/edit|edit|
+|PUT/PATCH|/photo/(:any)|update|
+|DELETE|/photo/(:any)|destroy|
 
 The previous code snippet can now be written as:
 
