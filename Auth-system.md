@@ -45,7 +45,7 @@ User Logout - using a simple command:
 
 ````php
 Auth::logout();
-Authentication check, via a boolean command:
+//Authentication check, via a boolean command:
 
 if(Auth::check()) {
     // User is authenticated there.
