@@ -42,9 +42,9 @@ Router::any('admin/settings', 'App\Controllers\Admin@settings');
 ### Error Log
 The error log is no longer a .html file but rather a log file. On a production server it should be outside the document root, in order to see the any errors there are a few options:
 
-* Open app/logs/error.log
-* OR open system/Core/Logger.php set $display to true to print errors to the screen
-* set $emailError to true and setup the siteEmail const in app/Config.php this relies on an email server (not provided by the framework)
+* Open **app/Storage/Logs/error.log**
+* OR open **system/Core/Logger.php** set $display to true to print errors to the screen
+* set $emailError to true and setup the siteEmail const in **app/Config.php** this relies on an email server (not provided by the framework)
 
 ### Namespace change
 classes in app/Controller app/Model and app/Modules now have a namespace starting with App.
