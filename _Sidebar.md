@@ -19,7 +19,7 @@
 * [[Auth system]]
 * [[Languages]]
 * [[CLI Console]]
-* [[RedirectTo]]
+* [[Redirect]]
 * [[Request]]
 * [[Input]]
 * [[Response]]
