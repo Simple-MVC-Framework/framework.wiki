@@ -53,12 +53,6 @@ Create a new redirect response to the given HTTPS path.
 return Redirect::secure('user/profile');
 ```
 
-### Redirect::isValidUrl($path)
-Determine if the given path is a valid URL.
-````php
-return Redirect::isValidUrl();
-```
-
 ### Redirect::trimUrl($root, $path, $tail = '')
 Format the given URL segments into a single URL.
 ````php
