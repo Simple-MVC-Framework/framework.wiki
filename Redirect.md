@@ -52,9 +52,3 @@ Create a new redirect response to the given HTTPS path.
 ````php
 return Redirect::secure('user/profile');
 ```
-
-### Redirect::trimUrl($root, $path, $tail = '')
-Format the given URL segments into a single URL.
-````php
-return Redirect::trimUrl();
-```
