@@ -24,6 +24,7 @@
 * [[Input]]
 * [[Response]]
 * [[Validation]]
+* [[Paginator]]
 
 **Helpers**
 * [[Helpers Overview]]
