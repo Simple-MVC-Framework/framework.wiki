@@ -6,7 +6,7 @@ This class extends the [[Request]] Class.
 use Input;
 ```
 
-### Input::all()
+#### Input::all()
 ````php
 if (Input::has('username')) {
     $username = Input::get('username');
@@ -16,7 +16,7 @@ if (Input::has('username')) {
 ```
 Collects all input data - i.e. $_POST and $_FILES, for a POST Request.
 
-### Input::has($key)
+#### Input::has($key)
 ````php
 if (Input::has('username')) {
     $username = Input::get('username');
@@ -25,13 +25,13 @@ if (Input::has('username')) {
 ```
 Check to see if there is an input key.
 
-### Input::get($key)
+#### Input::get($key)
 ````php
 $username = Input::get('username');
 ```
 Retrieve the input key and the value associated with that key.
 
-## Example usage in conjuction with the [[Validation]] Class
+## Example usage in conjunction with the [[Validation]] Class
 
 ````php
 use Validator;
