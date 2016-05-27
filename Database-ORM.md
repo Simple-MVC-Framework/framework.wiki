@@ -1099,7 +1099,7 @@ Whenever a new item is saved for the first time, the creating and created events
 
 #### Cancelling Save Operations Via Events
 
-If false is returned from the creating, updating, saving, or deleting events, the action will be cancelled:
+If false is returned from the `creating`, `updating`, `saving`, or `deleting` events, the action will be cancelled:
 ```php
 User::creating(function($user)
 {
