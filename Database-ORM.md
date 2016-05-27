@@ -1,5 +1,3 @@
-# Database API - Object Relational Models
-
 - [Introduction](#introduction)
 - [Basic Usage](#basic-usage)
 - [Mass Assignment](#mass-assignment)
