@@ -1,7 +1,20 @@
-Recently added an improved Database API, including a **QueryBuilder** and a simple but powerful Model, everything living in the namespace **'\Database\'** for isolation reasons.
+- [Introduction](#introduction)
+- [Basic Usage](#basic-usage)
+- [Selects](#selects)
+- [Joins](#joins)
+- [Aggregates](#aggregates)
+- [Raw Expressions](#raw-expressions)
+- [Inserts](#inserts)
+- [Updates](#updates)
+- [Deletes](#deletes)
+- [Unions](#unions)
 
-To note that this new Database API doesn't replace any of existing classes, the actual **Core\Model** and **Helpers\Database** remain untouched. The end-user can choose which Database API is used in their application, with the only condition to not use both of them simultaneously, which will duplicate the Database connections.
+## Introduction
+An improved Database API was recently added, which includes a **QueryBuilder** and a simple but powerful Model. Everything regarding this API is living within the namespace **'\Database\'** for isolation reasons.
 
+To note that this new Database API doesn't replace any of the existing classes, the actual **Core\Model** and **Helpers\Database** remain untouched. The end-user can choose which Database API is used in their application, with the only condition to not use both of them simultaneously, which will duplicate the Database connections.
+
+## Basic Usage
 Then new API is structured on three levels.
 
 First, one of the levels, being a Database Connection, built on top of PDO, which is available both via getting an instance:
