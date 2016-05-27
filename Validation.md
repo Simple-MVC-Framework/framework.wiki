@@ -1,3 +1,7 @@
+- [Introduction](#introduction)
+- [Example Usage](#example-usage)
+
+## Introduction
 A simple but powerful Validation Engine, in a Laravel-esque style.
 
 Its **Validation Rules** and the basic usage are similar with **Illuminate\Validation v4.x**, but no Files Validation support.
@@ -6,6 +10,7 @@ To note that it use the new Database API for verification of data presence into 
 
 Also to note that for the translation of error messages, it use the new Language API.
 
+## Example Usage
 The Validation usage is simple, as in the following example:
 
 ````php
