@@ -86,7 +86,7 @@ $users = $query->where('role', '=', 'admin')->get();
 
 ## Selects
 
-### Retrieving All Rows From A Table
+#### Retrieving All Rows From A Table
 ````php
 $users = DB::table('users')->get();
 
@@ -96,19 +96,19 @@ foreach ($users as $user)
 }
 ```
 
-### Retrieving A Single Row From A Table
+#### Retrieving A Single Row From A Table
 ````php
 $user = DB::table('users')->where('name', 'John')->first();
 
 var_dump($user->name);
 ```
 
-### Retrieving A Single Column From A Row
+#### Retrieving A Single Column From A Row
 ````php
 $name = DB::table('users')->where('name', 'John')->pluck('name');
 ```
 
-### Retrieving A List Of Column Values
+#### Retrieving A List Of Column Values
 ````php
 $roles = DB::table('roles')->lists('title');
 ```
@@ -117,7 +117,7 @@ This method will return an array of role titles. You may also specify a custom k
 $roles = DB::table('roles')->lists('title', 'name');
 ```
 
-### Specifying A Select Clause
+#### Specifying A Select Clause
 ````php
 $users = DB::table('users')->select('name', 'email')->get();
 
@@ -126,12 +126,12 @@ $users = DB::table('users')->distinct()->get();
 $users = DB::table('users')->select('name as user_name')->get();
 ```
 
-### Using Where Operators
+#### Using Where Operators
 ````php
 $users = DB::table('users')->where('votes', '>', 100)->get();
 ```
 
-### Or Statements
+#### Or Statements
 ````php
 $users = DB::table('users')
     ->where('votes', '>', 100)
@@ -139,19 +139,19 @@ $users = DB::table('users')
     ->get();
 ```
 
-### Using Where Between
+#### Using Where Between
 ````php
 $users = DB::table('users')
     ->whereBetween('votes', array(1, 100))->get();
 ```
 
-### Using Where Not Between
+#### Using Where Not Between
 ````php
 $users = DB::table('users')
     ->whereNotBetween('votes', array(1, 100))->get();
 ```
 
-### Using Where In With An Array
+#### Using Where In With An Array
 ````php
 $users = DB::table('users')
     ->whereIn('id', array(1, 2, 3))->get();
@@ -160,13 +160,13 @@ $users = DB::table('users')
     ->whereNotIn('id', array(1, 2, 3))->get();
 ```
 
-### Using Where Null To Find Records With Unset Values
+#### Using Where Null To Find Records With Unset Values
 ````php
 $users = DB::table('users')
     ->whereNull('updated_at')->get();
 ```
 
-### Order By, Group By, And Having
+#### Order By, Group By, And Having
 ````php
 $users = DB::table('users')
     ->orderBy('name', 'desc')
@@ -175,7 +175,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-### Offset & Limit
+#### Offset & Limit
 ````php
 $users = DB::table('users')->skip(10)->take(5)->get();
 ```
@@ -184,7 +184,7 @@ $users = DB::table('users')->skip(10)->take(5)->get();
 
 The query builder may also be used to write join statements. Take a look at the following examples:
 
-### Basic Join Statement
+#### Basic Join Statement
 ````php
 DB::table('users')
     ->join('contacts', 'users.id', '=', 'contacts.user_id')
@@ -193,7 +193,7 @@ DB::table('users')
     ->get();
 ```
 
-### Left Join Statement
+#### Left Join Statement
 ````php
 DB::table('users')
     ->leftJoin('posts', 'users.id', '=', 'posts.user_id')
@@ -204,7 +204,7 @@ DB::table('users')
 
 The query builder also provides a variety of aggregate methods, such as `count`, `max`, `min`, `avg`, and `sum`.
 
-### Using Aggregate Methods
+#### Using Aggregate Methods
 ````php
 $users = DB::table('users')->count();
 
@@ -221,7 +221,7 @@ $total = DB::table('users')->sum('votes');
 
 Sometimes you may need to use a raw expression in a query. These expressions will be injected into the query as strings, so be careful not to create any SQL injection points! To create a raw expression, you may use the `DB::raw` method:
 
-### Using A Raw Expression
+#### Using A Raw Expression
 ````php
 $users = DB::table('users')
     ->select(DB::raw('count(*) as user_count, status'))
@@ -239,7 +239,7 @@ DB::table('users')->insert(
 );
 ```
 
-### Inserting Records Into A Table With An Auto-Incrementing ID
+#### Inserting Records Into A Table With An Auto-Incrementing ID
 If the table has an auto-incrementing id, use `insertGetId` to insert a record and retrieve the id:
 ````php
 $id = DB::table('users')->insertGetId(
@@ -248,7 +248,7 @@ $id = DB::table('users')->insertGetId(
 ```
 **Note:** When using PostgreSQL the `insertGetId` method expects the auto-incrementing column to be named "id".
 
-### Inserting Multiple Records Into A Table
+#### Inserting Multiple Records Into A Table
 ````php
 DB::table('users')->insert(array(
     array('email' => 'daniel@example.com', 'votes' => 0),
@@ -258,14 +258,14 @@ DB::table('users')->insert(array(
 
 ## Updates
 
-### Updating Records In A Table
+#### Updating Records In A Table
 ````php
 DB::table('users')
     ->where('id', 1)
     ->update(array('votes' => 1));
 ```
 
-### Incrementing or decrementing a value of a column
+#### Incrementing or decrementing a value of a column
 ````php
 DB::table('users')->increment('votes');
 
@@ -282,17 +282,17 @@ DB::table('users')->increment('votes', 1, array('name' => 'John'));
 
 ## Deletes
 
-### Deleting Records In A Table
+#### Deleting Records In A Table
 ````php
 DB::table('users')->where('votes', '<', 100)->delete();
 ```
 
-### Deleting All Records From A Table
+#### Deleting All Records From A Table
 ````php
 DB::table('users')->delete();
 ```
 
-### Truncating A Table
+#### Truncating A Table
 ````php
 DB::table('users')->truncate();
 ```
