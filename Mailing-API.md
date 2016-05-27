@@ -14,7 +14,7 @@ The new **Mailing API** provides a clean, simple API over the popular [SwiftMail
 
 The `Mailer::send` method may be used to send an e-mail message:
 ```php
-    Mailer::send('emails.welcome', $data, function($message)
+    Mailer::send('Emails/Welcome', $data, function($message)
     {
         $message->to('foo@example.com', 'John Smith')->subject('Welcome!');
     });
@@ -33,7 +33,7 @@ Or, you may specify only one type of view using the `html` or `text` keys:
 ```
 You may specify other options on the e-mail message such as any carbon copies or attachments as well:
 ```php
-    Mailer::send('emails.welcome', $data, function($message)
+    Mailer::send('Emails/Welcome', $data, function($message)
     {
         $message->from('us@example.com', 'Nova Framework');
 
