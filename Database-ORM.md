@@ -1,21 +1,3 @@
-# An improved Legacy Rendering System
-
-- [Introduction](#legacy-introduction)
-- [Basic Usage](#legacy-basic-usage)
-
-<a name="legacy-introduction"></a>
-
-## Introduction
-
-The improved **Legacy Rendering System** will queue the generated View and Template instances, along with the developers calling the **Legacy View Calls** and the Controller's Middleware, when the Action returns **NULL** will process them, together with **Legacy Header Calls** and will generate and send a Response instance.
-
-This Design permit a faster page/response generation and an improved compatibility and interoperatibility between the **Classic and New Style APIs**.
-
-<a name="legacy-basic-usage"></a>
-## Basic Usage
-
-#### There are **no changes** on the user-exposed \*\*Legacy Rendering API\*\*.
-
 # Database API - Object Relational Models
 
 - [Introduction](#introduction)
