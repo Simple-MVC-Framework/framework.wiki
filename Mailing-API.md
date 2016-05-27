@@ -1,5 +1,3 @@
-# Mailing API
-
 - [Configuration](#mailer-configuration)
 - [Basic Usage](#mailer-basic-usage)
 - [Embedding Inline Attachments](#embedding-inline-attachments)
@@ -71,20 +69,21 @@ Embedding inline images into your e-mails is typically cumbersome; however, Nova
         <img src="<?php echo $message->embedData($data, $name); ?>">
     </body>
 ```
+
 Note that the `$message` variable is always passed to e-mail views by the `Mail` class.
 
 <a name="mail-and-local-development"></a>
 ## Mail & Local Development
 
-When developing an application that sends e-mail, it's usually desirable to disable the sending of messages from your local or development environment. To do so, you may either call the `Mailer::pretend` method, or set the `pretend` option in the `app/Config/Mail.php` configuration file to `true`. When the mailer is in `pretend` mode, messages will be written to your application's log files instead of being sent to the recipient.
+When developing an application that sends e-mail, it's usually desirable to disable the sending of messages from your local or development environment. To do so, you may either call the `Mailer::pretend` method, or set the pretend option in the `app/Config/Mail.php` configuration file to `true`. When the mailer is in `pretend` mode, messages will be written to your application's log files instead of being sent to the recipient.
 
 #### Enabling Pretend Mail Mode
 ```php
     Mailer::pretend();
 ```
 <a name="mailer-and-classic-helper"></a>
-## Working along with the classic Mailer Helper
+## API preservation - Working along with the classic Mailer Helper
 
-The Mailing API, being designed for **New Style APIs**, will work along with the classic Mailer Helper, with **no conflict** between, they being independently.
+The Mailing API, being designed for the **New Style APIs**, will work along with the classic Mailer Helper, with **no conflict** between, they being absolutely independent. Then there will be no API break.
 
 Also, it is possible to use the Mailing API while using also the Classic APIs.
