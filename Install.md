@@ -1,8 +1,8 @@
-- [Recommended](recommended)
-- [Manual](manual)
-- [Virtualhost](virtualhost)
-- [Nginx configuration](nginx-configuration)
-- [IIS with URL Rewrite module installed](iis-with-url-rewrite-module-installed)
+- [Recommended](#recommended)
+- [Manual](#manual)
+- [Virtualhost](#virtualhost)
+- [Nginx configuration](#nginx-configuration)
+- [IIS with URL Rewrite module installed](#iis-with-url-rewrite-module-installed)
 
 
 #### Recommended
