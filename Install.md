@@ -1,43 +1,89 @@
-The framework is on packagist [https://packagist.org/packages/nova-framework/framework](https://packagist.org/packages/nova-framework/framework).
+- [Recommended](recommended)
+- [Manual](manual)
+- [Virtualhost](virtualhost)
+- [Nginx configuration](nginx-configuration)
+- [IIS with URL Rewrite module installed](iis-with-url-rewrite-module-installed)
 
-Install from terminal now by using:
+
+#### Recommended
+The framework is located on [Packagist](https://packagist.org/packages/nova-framework/framework).
+
+You can install the framework from a terminal by using:
 
 ```
 composer create-project nova-framework/framework foldername -s dev
 ```
 
-The folder name is the desired folder to be created.
+The foldername is the desired folder to be created.
 
-# Install Manually
+#### Manual
 
-Option 1 - files above document root:
+##### Option 1 - Files above document root. (Recommended)
 
-* place the contents of public into your public folder (.htaccess and index.php)
-* navigate to your project in terminal and type composer install to initiate the composer install.
-* edit public/.htaccess set the rewritebase if running on a subfolder otherwise a single / will do.
-* edit app/Config.example.php change the SITEURL and DIR constants. the DIR path this is relative to the project URL for example / for on the root or /foldername/ when in a folder. Also, change other options as desired. Rename file as Config.php
-* set a 32 character ENCRYPT_KEY by using the CLI tool by typing `php nova make:key` in your command line / console, or alternatively, by using this tool: http://jeffreybarke.net/tools/codeigniter-encryption-key-generator/
+- Place the contents of `public` into your public folder (`.htaccess` and `index.php`)
+- Navigate to your project in a terminal and type `composer install` to initiate the composer installation.
+- Edit `public/.htaccess` to set the rewritebase if running on a sub folder, otherwise a single `/` will do.
+- Edit `app/Config.example.php` and change the `SITEURL` and `DIR` constants. The `DIR` path is relative to the project url for example `/` for on the root or `/foldername/` when in a folder. Also change other options as desired. Rename file to `Config.php`
+- Set a 32 character `ENCRYPT_KEY` by using the CLI tool. You can do this by typing `php nova make:key` in your command line / console. Alternatively, you can use the following tool: http://jeffreybarke.net/tools/codeigniter-encryption-key-generator/
 
-Option 2 - everything inside your public folder
+##### Option 2 - Everything inside your public folder.
 
-* place all files inside your public folder
-* navigate to the public folder in terminal and type composer install to initiate the composer install.
-* open index.php and change the paths from using DIR to FILE:
-
-````
+- Place all files inside your public folder
+- Navigate to your project in a terminal and type `composer install` to initiate the composer installation.
+- Open `index.php` and change the paths from using `DIR` to `FILE`:
+```php
 define('APPDIR', realpath(__DIR__.'/app/').'/');
 define('SYSTEMDIR', realpath(__DIR__.'/system/').'/');
 define('PUBLICDIR', realpath(__DIR__).'/');
 define('ROOTDIR', realpath(__DIR__).'/');
-````
-
-* edit .htaccess set the rewritebase if running on a subfolder otherwise a single / will do.
-* edit app/Config.example.php change the SITEURL and DIR constants. the DIR path this is relative to the project URL for example / for on the root or /foldername/ when in a folder. Also, change other options as desired. Rename file as Config.php
-* set a 32 character ENCRYPT_KEY by using the CLI tool by typing `php nova make:key` in your command line / console, or alternatively, by using this tool: http://jeffreybarke.net/tools/codeigniter-encryption-key-generator/
+```
+- Edit `public/.htaccess` to set the rewritebase if running on a sub folder, otherwise a single `/` will do.
+- Edit `app/Config.example.php` and change the `SITEURL` and `DIR` constants. The `DIR` path is relative to the project url for example `/` for on the root or `/foldername/` when in a folder. Also change other options as desired. Rename file to `Config.php`
+- Set a 32 character `ENCRYPT_KEY` by using the CLI tool. You can do this by typing `php nova make:key` in your command line / console. Alternatively, you can use the following tool: http://jeffreybarke.net/tools/codeigniter-encryption-key-generator/
 
 ---
 
-##Nginx configuration
+## VirtualHost
+
+Navigate to: 
+```` 
+<path to your xampp installation>\apache\conf\extra\httpd-vhosts.conf
+````
+
+and uncomment:
+
+````
+NameVirtualHost *:80
+````
+
+Then add your VirtualHost to the same file at the bottom:
+
+````
+<VirtualHost *:80>
+    ServerAdmin webmaster@localhost
+    DocumentRoot "C:\xampp\testproject\public"
+    ServerName testproject.dev
+
+    <Directory "C:\xampp\testproject\public">
+        Options Indexes FollowSymLinks Includes ExecCGI
+        AllowOverride All
+        Order allow,deny
+        Allow from all
+    </Directory>
+</VirtualHost>
+````
+
+Finally, find your hosts file and add:
+
+````
+127.0.0.1       testproject.dev
+````
+
+You should then have a virtual host setup, and in your web browser, you can navigate to testproject.dev to see what you are working on.
+
+---
+
+## Nginx configuration
 
 No special configuration, you only need to configure Nginx and PHP-FPM.
 
@@ -69,7 +115,7 @@ server {
 
 ---
 
-##IIS with URL Rewrite module installed - [http://www.iis.net/downloads/microsoft/url-rewrite](http://www.iis.net/downloads/microsoft/url-rewrite)
+## IIS with URL Rewrite module installed - [http://www.iis.net/downloads/microsoft/url-rewrite](http://www.iis.net/downloads/microsoft/url-rewrite)
 
 For IIS the htaccess needs to be converted to web.config:
 
@@ -92,49 +138,3 @@ For IIS the htaccess needs to be converted to web.config:
     </system.webserver>
 </configuration>
 ````
-
----
-
-##Setting up a VirtualHost (Optional but recommended)
-
-Navigate to: 
-```` 
-<path to your xampp installation>\apache\conf\extra\httpd-vhosts.conf
-````
-
-and uncomment:
-
-````
-NameVirtualHost *:80
-````
-
-Then add your VirtualHost to the same file at the bottom:
-
-````
-<VirtualHost *:80>
-    ServerAdmin webmaster@localhost
-    DocumentRoot "C:\xampp\htdocs\testproject\public"
-    ServerName testproject.dev
-
-    <Directory "C:\xampp\htdocs\testproject\public">
-        Options Indexes FollowSymLinks Includes ExecCGI
-        AllowOverride All
-        Order allow,deny
-        Allow from all
-    </Directory>
-</VirtualHost>
-````
-
-Finally, find your hosts file and add:
-
-````
-127.0.0.1       testproject.dev
-````
-
-You should then have a virtual host setup, and in your web browser, you can navigate to testproject.dev to see what you are working on.
-
----
-
-This has been tested with PHP 5.6 and PHP 7 please report any bugs.
-
-See complete [Change Log](http://novaframework.com/documentation/v3/overview-change-log)
