@@ -32,4 +32,6 @@ use Encryption\DecryptException;
 try {
     $decrypted = Crypt::decrypt($encryptedValue);
 } catch (DecryptException $e) {
+    //
+}
 ```
