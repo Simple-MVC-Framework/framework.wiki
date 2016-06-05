@@ -1,4 +1,4 @@
-The **Core/Request** class is used for detecting the type of request and retrieving the request.
+The **Helpers\Request** class is used for detecting the type of request and retrieving the request.
 
 ### getMethod()
 ````php
