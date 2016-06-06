@@ -66,7 +66,7 @@ class Users extends Model
 {
     protected $table = 'users';
 
-    protected $primaryKey = 'userId';
+    protected $primaryKey = 'id';
 
     public function __construct()
     {
