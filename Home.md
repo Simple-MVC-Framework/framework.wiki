@@ -6,7 +6,7 @@ Nova Framework is a PHP 5.5+ MVC Framework. It's designed to be lightweight and 
 To this end Nova does not come with lots of built in libraries / helpers or modules instead, it's left to the user to decide what they want to implement, this allows freedom to design and build how you see fit.
 
 The base framework however does come with a range of helper classes. New classes can easily be added at any stage of development.
-aaaâaaa
+
 This has been tested with php 5.6 and php 7 please report any bugs.
 
 # Routing images / js / css files
