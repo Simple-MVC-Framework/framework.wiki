@@ -11,10 +11,10 @@ The framework is located on [Packagist](https://packagist.org/packages/nova-fram
 You can install the framework from a terminal by using:
 
 ```
-composer create-project nova-framework/framework foldername -s dev
+composer create-project nova-framework/framework foldername
 ```
 
-The foldername is the desired folder to be created.
+The foldername is the desired folder to be created, if left off then a folder called framework will be created.
 
 #### Manual
 - Place the contents of `public` into your public folder (`.htaccess` and `index.php`)
@@ -22,6 +22,8 @@ The foldername is the desired folder to be created.
 - Edit `public/.htaccess` to set the rewritebase if running on a sub folder, otherwise a single `/` will do.
 - Edit `app/Config.example.php` and change the `SITEURL` and `DIR` constants. The `DIR` path is relative to the project url for example `/` for on the root or `/foldername/` when in a folder. Also change other options as desired. Rename file to `Config.php`
 - Set a 32 character `ENCRYPT_KEY` by using the CLI tool. You can do this by typing `php nova make:key` in your command line / console. Alternatively, you can use the following tool: http://jeffreybarke.net/tools/codeigniter-encryption-key-generator/
+
+For a video example see [http://novacasts.com/courses/nova-fundamentals/install](http://novacasts.com/courses/nova-fundamentals/install)
 
 ---
 
