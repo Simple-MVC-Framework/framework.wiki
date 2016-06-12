@@ -1,6 +1,6 @@
-Views are the visual side of the Nova, they are the HTML output of the pages. All views are located in the views folder. The actual views can be located directly inside the views folder or in a sub folder, this helps with organising your views.
+Views are the visual side of the Nova, they are the HTML output of the pages. Views can be located directly inside the views folder or in a sub folder, this helps with organising your views.
 
-Views are called from controllers once called they act as included files outputting anything inside of them. They have access to any data passed to them from a data array.
+Views are called from controllers once called they act as included files outputting anything inside of them. They have access to any data passed to them.
 
 The render method is used to include a view file, the method expects the path to the view. Optionally an array can be passed.
 
@@ -12,7 +12,7 @@ For example, calling an email template can be done like this:
 View::renderTemplate('header', $data, 'email');
 ```
 
-The template folder used is dictated by the template set in the **app/Config** file via a constant.
+The template folder used is dictated by the template set in the **app/Config.php** file via a constant.
 
 ### Using a view from a controller
 
@@ -43,7 +43,10 @@ An example of a view; looping through an array and outputting its contents:
  ?>
 ```
 
-Fetch the View rendering and return it's contents:
+To return a view and store its contents use View::fetch, fetch takes 3 params:
+1. The view path relative to the view folder or module
+2. The data being passed
+3. Optional when loading a view from a module pass in the module name.
 
 ````php
 $content = View::fetch('Page/Show', $data, 'Pages');
@@ -59,11 +62,7 @@ $data['content'] = View::fetch('Welcome/SubPage', $data);
 View::renderTemplate('default', $data);
 ```
 
-To note that the third parameter of the **View::fetch()** is an optional Module name, permitting a style similar with **View::renderTemplate()**, without specifying the full path into Module.
-
-Using this new method permit even to use an alternative rendering style, using Layouts.
-
-In another hand, this pull-request introduce a simple and non-invasive post-processing support into Controllers execution, having a new Method, called '**after**', which is automatically executed when the current Action return a value different of null or boolean.
+a new method, called '**after**', which is automatically executed when the current Action return a value different of null or boolean.
 
 This post processing ability can be very useful in the **RESTful** Controllers, for example doing:
 
@@ -96,13 +95,13 @@ public function after($data)
 }
 ```
 
-Also, this post-processing can be very useful when it is used a Layout style rendering, to not write again and again the same triplets; as in example:
+Also, this post-processing can be very useful when it is used a Layout style rendering, to not write again and again the same snippets; as in example:
 
 ````php
 public function index()
 {
-    $data['title'] = $this->language->get('welcomeText');
-    $data['welcomeMessage'] = $this->language->get('welcomeMessage');
+    $data['title'] = $this->trans('welcomeText');
+    $data['welcomeMessage'] = $this->trans('welcomeMessage');
 
     // Render the View and fetch the output in a data variable.
     $data['content'] = View::fetch('Welcome/Welcome', $data);
@@ -112,8 +111,8 @@ public function index()
 
 public function subPage()
 {
-    $data['title'] = $this->language->get('subpageText');
-    $data['welcomeMessage'] = $this->language->get('subpageMessage');
+    $data['title'] = $this->trans('subpageText');
+    $data['welcomeMessage'] = $this->trans('subpageMessage');
 
     // Render the View and fetch the output in a data variable.
     $data['content'] = View::fetch('Welcome/SubPage', $data);
@@ -127,7 +126,7 @@ public function after($data)
 }
 ```
 
-To note that the returned value of the current Action is passed to post-processing method as a parameter and that this pull-request have no impact to current API of the framework.
+The returned value of the current Action is passed to post-processing method as a parameter.
 
 Alternative **View/Layout** options:
 
@@ -136,35 +135,43 @@ Alternative **View/Layout** options:
 While the actual **Core\View** methods are static and they should call independently, the new API works with View instances, then we should build them. We have two methods of disposition, for standard Views and Templated one. A combined usage example is presented below:
 
 ````php
-View::make('Welcome/SubPage')
+return View::make('Welcome/SubPage')
     ->shares('title', $title)
-    ->with($data)
-    ->render();
+    ->with('data', $data);
 
 // OR
 
-$page = View::make('Welcome/SubPage') ->with($data);
+$page = View::make('Welcome/SubPage')->with('data', $data);
 
-View::makeTemplate('default')
+return View::makeTemplate('default')
     ->shares('title', $title)
-    ->withContent($page)
-    ->display();
+    ->withContent($page);
 ```
 
-Probably you'll notice that we passed the first View instance (**$page**) as is to second one. That will make it be automatically fetched to **$content** variable, on final rendering. Also, you will notice that the View Methods can be chained.
+View Methods can be chained.
+shares is a way to share a variable that is accessible to the view files, useful for settings the page title.
+to pass date ->with() command is used. With accepts 2 params:
+1. the variable name to set
+2. the value
+
+Another way to set the variable is to add the name to end of ->with for example to pass a variable called contacts: 
+
+````php
+->withContacts($data)
+````
 
 The data can be passed to a View instance in diverse ways. The following commands are equivalent:
 
 ````php
 $page = View::make('Welcome/SubPage');
 
-$page->with('shinyInfo', $info);
+$page->with('info', $info);
 
-$page->withShinyInfo($info);
+$page->withInfo($info);
 
-$page->shinyInfo = $info;
+$page->info = $info;
 
-$page['shinyInfo'] = $info;
+$page['info'] = $info;
 ```
 
 To note the variable name transformation by dynamic **withX** methods.
@@ -191,24 +198,6 @@ As rendering commands, we have:
 
 * **display()** : same as display() but will send also the Headers.
 
-### Simple Usage
-
-The existing style is fully supported. You do not need to change your already written code. The following example is from an untouched Welcome's Controller method:
-
-````php
-View::renderTemplate('header', $data);
-View::render('Welcome/Welcome', $data);
-View::renderTemplate('footer', $data);
-```
-
-This pull request introduces also a simple method of auto-rendering, which enter automatically in action when you return from a Controller Method execution a View instance.
-
-Then is enough for a usual template-based rendering to have a command like:
-
-````php
-return View::make('Welcome/SubPage', $data)->shares('title', $title);
-```
-
 Every Controller has now the ability to specify its Template and Layout, as following:
 
 ````php
@@ -232,18 +221,6 @@ class Welcome extends Controller
 
 WHERE the '**default**' Layout is a simple composition of your **header/footer** files. For details, see: **app/Templates/Default/default.php**
 
-That file contains only:
-
-````php
-require dirname(__FILE__) .'/header.php';
-
-echo $content;
-
-require dirname(__FILE__) .'/footer.php';
-```
-
-Then, any changes in your header and footer files will be propagated.
-
 ### Advanced Usage
 
 Rendering with partials (i.e. **header/footer**) from the standard Views location
@@ -252,13 +229,6 @@ If you need to work with partials, for example blocks, header and footer files l
 The following examples use a very simple Template Layout file, called:
 
 **app/Templates/Default/custom.php**
-which contains:
-
-````php
-echo $header;
-echo $content;
-echo $footer;
-```
 
 Rendering with a complete custom Template living on Views folder
 
@@ -298,7 +268,7 @@ return Template::make('custom')
    ->with('content', View::make('Partials/Layout')
    ->nest('content', 'Page/Index', $data));
 ```
-Rendering in the Triplet Style, but using the new API
+Rendering in the Style, but using the new API
 
 ````php
 return Template::make('custom')
@@ -308,7 +278,7 @@ return Template::make('custom')
    ->with('footer', View::makeTemplate('footer'))
 ```
 
-Rendering in the Triplet Style, but using some Views as blocks
+Rendering in the Style, but using some Views as blocks
 
 ````php
 // Views instances automatically rendered into base View rendering.
@@ -321,46 +291,3 @@ View::renderTemplate('header');
 View::render('Welcome/Welcome', $data); // <-- there the View instances from $data will be fetched automatically
 View::renderTemplate('footer');
 ```
-
-### FAQ
-**How is possible to have 'View::render($path, $data, $module)' while '$view->render()' accept NO parameters?**
-
-The new Core\View speculate its Design to create a Facade which literally transform your (classic) static calls into New Style commands. The process is transparent and well optimized, but also with the result that (compat) View::render($path, $data, $module) and (native) $view->render() behave different.
-
-**What are the real commands executed when I do 'View::render($path, $data, $module)' ?**
-
-````php
-$view = View::make($path, $data, $module);
-
-Response::sendHeaders();
-
-$view->render();
-```
-
-**How is possible to execute 'View::addHeader($header)' while there is no such method, statically or not?**
-
-The Core\View Facade transparently execute the 'right' command:
-
-````php
-Response::adHeader($header);
-```
-
-**Why you moved the Header associated methods from Core\View to Helpers\Response?**
-
-In my opinion, a View is just an abstraction of the Page Content, NOT being even complete without additional Template header and footer, or layout, which decides the overall Theme. Why should it send HTTP Headers? That's the job of a Response.
-
-In another hand, the Headers support into **Helpers\Response** exists since its creation, being a Class imported from NovaIgniter (the 3.0-branch), together with the Routing.
-
-Then, I just preserved the existing API while calling the 'right' commands, in my opinion, from the (HTTP) Response.
-
-**How is possible to execute 'echo $view' and render it, where $view is a View instance?**
-
-If you do as following you obtain an rendering output:
-
-````php
-$view = View::make($path, $data, $module);
-
-echo $view;
-```
-
-That's an expected behavior, a Core\View instance having the ability to automatically execute a fetch while casting it as a string.
