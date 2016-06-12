@@ -18,7 +18,7 @@
 * [[Templates]]
 
 **New Style APIs**
-* [[Auth system]]
+* [[Authentication]]
 * [[Cookie API]]
 * [[Database API]]
 * [[Database ORM]]
