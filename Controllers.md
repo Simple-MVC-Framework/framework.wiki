@@ -98,6 +98,21 @@ class Blog extends Controller
 }
 ```
 
+An alternative way to load a view is to call $this->getView() this acts in the same way as View::make() only without the passed params, the path is worked out internally. 
+
+To use getView the view path should follow the controller and method name ie:
+
+````php
+class Users extends Controller
+{
+    public function index()
+    {
+      return $this->getViews()->shares('title', 'The Title');
+    }
+}
+
+Will match to app/Views/Users/Index.php
+
 ### Methods
 To use a model in a controller, create a new instance of the model. The model can be placed directly in the models folder or in a sub folder, For example:
 
