@@ -1,5 +1,7 @@
 The Request class provides many methods for examining the HTTP request for your application and extends the `Symfony\Component\HttpFoundation\Request` class.
 
+**Please note that both [[Input]] and Request do NOT sanitize your data, it is up to you to do that.**
+
 #### Retrieving The Request URI
 ```php
 $uri = Request::path();
