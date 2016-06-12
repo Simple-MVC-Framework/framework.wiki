@@ -16,7 +16,7 @@ How do they work? Let's say that we want a CSRF filter. In the (new) file **app/
 ````php
 Route::filter('csrf', function($route) {
     if (! Csrf::isTokenValid()) {
-        Url::redirect();
+        return Redirect::to('');
     }
 });
 ```
@@ -49,19 +49,19 @@ Usually, we will want to add another two Route Filters and there is a more compl
 ````php
 Route::filter('csrf', function($route) {
     if (($route->method() == 'POST') && ! Csrf::isTokenValid()) {
-        Url::redirect();
+        return Redirect::to('');
     }
 });
 
 Route::filter('auth', function($route) {
     if (Session::get('loggedIn') == false) {
-        Url::redirect('login');
+        return Redirect::to('login');
     }
 });
 
 Route::filter('guest', function($route) {
     if (Session::get('loggedIn') != false) {
-        Url::redirect();
+        return Redirect::to('');
     }
 });
 ```
