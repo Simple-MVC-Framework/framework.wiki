@@ -1,6 +1,8 @@
 Models control the data source, they are used for collecting and issuing data, this could be a remote service, as XML, JSON or using a database to get and fetch records.
 
-A Model is structured like a controller; it's a class. The model needs to extend the parent Model. Like a controller the constructor needs to call the parent construct in order to gain access to its properties and methods.
+A Model is a class. The model needs to extend the parent Model, either the Core\Model or Database\Model (new Database API covered in the New Api's section).
+
+The model should have a namespace of App\Models when located in the root of the app/Models directory.
 
 ````php 
 namespace App\Models;
@@ -9,14 +11,11 @@ use Core\Model;
 
 class Contacts extends Model 
 {    
-    function __construct()
-    {
-        parent::__construct();
-    }  
+ 
 }
 ```
 
-The parent model is very simple, it's the only role is to create an instance of the database class located in (**app/Helpers/Database.php**) once set the instance is available to all child models that extend the parent model.
+The parent model is very simple, it's the only role is to create an instance of the database class located in (**system/Helpers/Database.php**) once set the instance is available to all child models that extend the parent model.
 
 ````php 
 namespace Core;
