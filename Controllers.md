@@ -22,7 +22,7 @@ class Welcome extends Controller
 }
 ```
 
-Also, the view class is needed to include view files you can either call the namespace then the view:
+Also, the view class is needed to include view files, you can either call the namespace then the view:
 
 Create an alias:
 ````php
@@ -31,7 +31,7 @@ use Core\View;
 Then to use:
 
 ````php
-View::render();
+return View::make('path);
 ```
 
 **Example**
@@ -52,11 +52,7 @@ class Welcome extends Controller
 
     public function index()
     {   
-        $data['title'] = 'Welcome';
-
-        View::renderTemplate('header', $data);
-        View::render('welcome/welcome', $data);
-        View::renderTemplate('footer', $data);
+        return View::make('Welcome/Welcome')->shares('title', 'Welcome);
     }
 }
 ```
@@ -95,13 +91,13 @@ class Blog extends Controller
 
     public function blog()
     {
-        $data['title'] = 'Blog';
-        $data['posts'] = $this->blog->getPosts();
+        $posts = $this->blog->getPosts();
 
-        View::render('blog/posts', $data);
+        View::make('Blog/Posts')->shares('title', 'Blog')->withPosts($posts);
     }
 }
 ```
+
 ### Methods
 To use a model in a controller, create a new instance of the model. The model can be placed directly in the models folder or in a sub folder, For example:
 
@@ -131,18 +127,18 @@ use Core\View;
 public function index()
 {
     //static way
-    View::render('welcome/welcome');
+    View::make('Welcome/Welcome');
 }
 ```
 
 A controller can have many methods, a method can call another method, all standard OOP behaviour is honoured. Data can be passed from a controller to a view by passing an array to the view. The array can be made up from keys. Each key can hold a single value or another array. The array must be passed to the method for it to be used inside the view page or in a template (covered in the templates section)
 
 ````php
-$data['title'] = 'My Page Title';
-$data['content'] = 'The contact for the page';
-$data['users'] = array('Dave', 'Kerry', 'John');
 
-View::render('contacts', $data);
+$content = 'The contact for the page';
+$users = array('Dave', 'Kerry', 'John');
+
+View::make('Contacts/Contacts')->withContent($content)->withUsers($users);
 ```
 
 Using a model is very similar, an array holds the results from the model, the model calls a method inside the model.
