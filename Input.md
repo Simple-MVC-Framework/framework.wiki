@@ -1,58 +1,132 @@
-To use the Input Facade Class, you can instantiate it with the following **use** command.
+- [Basic Input](#basic-input)
+- [Old Input](#old-input)
+- [Files](#files)
 
-This class extends the [[Request]] Class.
+## Basic Input
 
-````php
-use Input;
+You may access all user input with a few simple methods. You do not need to worry about the HTTP verb used for the request, as input is accessed in the same way for all verbs.
+
+#### Retrieving An Input Value
+```php
+$name = Input::get('name');
 ```
 
-#### Input::all()
-````php
-if (Input::has('username')) {
-    $username = Input::get('username');
+#### Retrieving A Default Value If The Input Value Is Absent
+```php
+$name = Input::get('name', 'Sally');
+```
 
-    // Do something shiny with this variable
+#### Determining If An Input Value Is Present
+```php
+if (Input::has('name'))
+{
+    //
 }
 ```
-Collects all input data - i.e. $_POST and $_FILES, for a POST Request.
 
-#### Input::has($key)
-````php
-if (Input::has('username')) {
-    $username = Input::get('username');
-    // Do something shiny with this variable
+#### Getting All Input For The Request
+```php
+$input = Input::all();
+```
+
+#### Getting Only Some Of The Request Input
+```php
+$input = Input::only('username', 'password');
+
+$input = Input::except('credit_card');
+```
+
+When working on forms with "array" inputs, you may use dot notation to access the arrays:
+```php
+$input = Input::get('products.0.name');
+```
+
+> Note: Some JavaScript libraries such as Backbone may send input to the application as JSON. You may access this data via Input::get like normal.
+
+## Old Input
+
+You may need to keep input from one request until the next request. For example, you may need to re-populate a form after checking it for validation errors.
+
+#### Flashing Input To The Session
+```php
+Input::flash();
+```
+
+#### Flashing Only Some Input To The Session
+```php
+Input::flashOnly('username', 'email');
+
+Input::flashExcept('password');
+```
+
+Since you often will want to flash input in association with a redirect to the previous page, you may easily chain input flashing onto a redirect.
+
+```php
+return Redirect::to('form')->withInput();
+
+return Redirect::to('form')->withInput(Input::except('password'));
+```
+
+> Note: You may flash other data across requests using the Session class.
+
+#### Retrieving Old Data
+```php
+Input::old('username');
+```
+
+## Files
+
+#### Retrieving An Uploaded File
+```php
+$file = Input::file('photo');
+```
+
+#### Determining If A File Was Uploaded
+```php
+if (Input::hasFile('photo'))
+{
+    //
 }
 ```
-Check to see if there is an input key.
 
-#### Input::get($key)
-````php
-$username = Input::get('username');
-```
-Retrieve the input key and the value associated with that key.
+The object returned by the file method is an instance of the `Symfony\Component\HttpFoundation\File\UploadedFile` class, which extends the PHP `SplFileInfo` class and provides a variety of methods for interacting with the file.
 
-## Example usage in conjunction with the [[Validation]] Class
-
-````php
-use Validator;
-use Input;
-
-$rules = array(
-    'username' => 'required|min:3|max:50|alpha_dash|unique:users',
-    'password' => 'required|between:4,30',
-    'email'    => 'required|email|max:100|unique:users',
-);
-
-// Collect all input data - i.e. $_POST and $_FILES, for a POST Request
-$data = Input::all();
-
-$validator = Validator::make($data, $rules);
-
-if ($validator->passes()) {
-    // Do something shiny, the input data is perfect.
-} else {
-    $errors = $validator->errors()->all();
-
-    // Do something nasty, because the data is wrong.
+#### Determining If An Uploaded File Is Valid
+```php
+if (Input::file('photo')->isValid())
+{
+    //
 }
+```
+
+#### Moving An Uploaded File
+```php
+Input::file('photo')->move($destinationPath);
+
+Input::file('photo')->move($destinationPath, $fileName);
+```
+
+#### Retrieving The Path To An Uploaded File
+```php
+$path = Input::file('photo')->getRealPath();
+```
+
+#### Retrieving The Original Name Of An Uploaded File
+```php
+$name = Input::file('photo')->getClientOriginalName();
+```
+
+#### Retrieving The Extension Of An Uploaded File
+```php
+$extension = Input::file('photo')->getClientOriginalExtension();
+```
+
+#### Retrieving The Size Of An Uploaded File
+```php
+$size = Input::file('photo')->getSize();
+```
+
+#### Retrieving The MIME Type Of An Uploaded File
+```php
+$mime = Input::file('photo')->getMimeType();
 ```
