@@ -2,6 +2,8 @@
 - [Old Input](#old-input)
 - [Files](#files)
 
+**Please note that both Input and [[Request]] do NOT sanitize your data, it is up to you to do that.**
+
 ## Basic Input
 
 You may access all user input with a few simple methods. You do not need to worry about the HTTP verb used for the request, as input is accessed in the same way for all verbs.
