@@ -39,7 +39,7 @@ $value = Session::get('key', function() { return 'default'; });
 
 #### Retrieving An Item And Forgetting It
 ```php
-$value = Session::pull('key', 'default');
+$value = Session::remove('key', 'default');
 ```
 
 #### Retrieving All Data From The Session
