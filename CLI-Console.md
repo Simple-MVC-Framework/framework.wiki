@@ -5,10 +5,10 @@ To use it navigate to the project in your command line/terminal then type **php 
 Typing just **'php nova'** will give this output:
 
 ````
-Nova Framework Command Line Interface for v3.0 version 1.1.0
+Nova Framework Command Line Interface for v3.0 version 1.3.0
 
 Usage:
-  command [options] [arguments]
+    command [options] [arguments]
 
 Options:
   -h, --help            Display this help message
@@ -20,12 +20,16 @@ Options:
   -v|vv|vvv, --verbose  Increase the verbosity of messages: 1 for normal output, 2 for more verbose output and 3 for debug
 
 Available commands:
-  help             Displays help for a command
-  list             Lists commands
+  help               Displays help for a command
+  list               Lists commands
+  clear
+    clear:cache      Clears the cache folder
+    clear:logs       Clears the log files
+    clear:sessions   Clears the sessions folder
   make
-  make:controller  Create a controller
-  make:key         Generate an encryption key for the config file
-  make:model       Create a model
+    make:controller  Create a controller
+    make:key         Generate an encryption key for the config file
+    make:model       Create a model
 ```
 
 ## Creating a controller
