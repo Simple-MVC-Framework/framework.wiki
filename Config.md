@@ -242,6 +242,34 @@ Password Reminder Settings
 
 #cache
 
+Set Default storage, options:
+*. ssdb 
+*. predis
+*. redis
+*. mongodb 
+*. files
+*. sqlite 
+*. auto
+*. apc
+*. wincache
+*. xcache
+*. memcache 
+*. memcached
+
+
+````php
+'storage'   =>  'files'
+````
+
+Default Path for Cache on HDD. Use full PATH like /home/username/cache. Keep it blank '', it will automatic setup for you.
+
+Set path
+````php
+'path' =>  STORAGE_PATH .'Cache' , // default path for files
+'securityKey' =>  '',
+````
+
+
 #Database
 
 #Languages
