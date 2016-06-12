@@ -1,6 +1,6 @@
 - [Config](#config)
 - [App](#app)
-- [Auth](#Auth)
+- [Auth](#auth)
 - [Cache](#cache)
 - [Database](#database)
 - [Languages](#languages)
