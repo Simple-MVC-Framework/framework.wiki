@@ -6,13 +6,9 @@ In the **Core\View** there is a Method, called "share", permitting to set data v
 return View::share('title', 'Page Title');
 ```
 
-Making the variable **'title'** available in any rendering command. This command is also very useful, as being used by design to setup the data coming from the Hooks execution.
+Making the variable **'title'** available in any rendering command. 
 
-In another hand, a generic pre-processing method called "before" and automatically executed before the requested action, is introduced and it by default executes the Views associated Hooks and share their result to Core\View. Yet, it doesn't introduce API changes and it can be safely ignored if there is no need to customize it.
-
-Still, that pre-processing permit to fine tune the Controller behavior, for example hosting logic to check the user authentication or do whatever pre-processing, i.e. checking access codes, without requiring to add commands to every method, simplifying the code.
-
-To note that in a "before" method are available the requested method name and the given parameters, in read-only mode, via two simple additional getter methods.
+When a request is initiated a "before" method is automatically executed, it by default executes the Views associated Hooks and share their result to Core\View. This allows to fine tune the Controller behavior, for example hosting logic to check the user authentication or do whatever pre-processing, i.e. checking access codes, without requiring to add commands to every method, simplifying the code.
 
 A complex example of its chained usage can be:
 
@@ -22,7 +18,7 @@ A complex example of its chained usage can be:
 protected function before()
 {
     // Check if the User is authorized to use the requested Method.
-    switch($this->method()) {
+    switch ($this->method()) {
         case 'login':
         case 'forgot':
         case 'reset':
@@ -56,7 +52,7 @@ protected function before()
 }
 ```
 
-Another more complex example, for a Controller for private files serving; with access authorization and time-bomb (limit the access time):
+Another more complex example, for a Controller for private files serving; with access authorization and limit the access time:
 
 ````php
 protected function before()
@@ -119,16 +115,14 @@ $data['title'] = $this->trans('welcomeText');
 $data['welcomeMessage'] = $this->trans('welcomeMessage');
 ```
 
-Again, to note that this pull request does NOT introduce any API break.
-
-Someone asked about an example of using "**View::share()**"
+Example of using "**View::share()**"
 
 ````php
 public function index()
 {
-    $title = $this->language->get('welcomeText');
+    $title = $this->trans('welcomeText');
 
-    $data['welcomeMessage'] = $this->language->get('welcomeMessage');
+    $data['welcomeMessage'] = $this->trans('welcomeMessage');
 
     // Make $title available in all Views rendering
     View::share('title', $title);
@@ -141,7 +135,7 @@ public function index()
 
 **What is difference between applying pre-processing in "__constructor()" and "before()" ?**
 
-Comparative with running checks in Class Constructor, the **before()** method is executed WHEN the requested Method is know being a valid one, both as in existing and being "callable", and it have at its disposition the requested Method name and the associated Parameters; both passed to by Routing. Then, **before()** can accurate tune the Controller behavior, depending on requested Method.
+Comparative with running checks in Class Constructor, the **before()** method is executed WHEN the requested Method is a valid one, both as in existing and being "callable", and it have at its disposition the requested Method name and the associated Parameters; both passed to by Routing. Then, **before()** can accurate tune the Controller behavior, depending on requested Method.
 
 **Is required to implement the methods "before()" and "after()" in every Controller ?**
 
