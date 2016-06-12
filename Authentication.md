@@ -7,13 +7,13 @@
 
 All the classes of the **Auth** system live in the namespace **Auth** and is implemented as a reference structure for User Authentication in the **\App\** namespace.
 
-To note that additional Route Filters are also added to support this reference implementation, and the proper configuration of a valid ENCRYPT_KEY is required.
+To note that additional Route Filters are also added to support this reference implementation, and the proper configuration of a valid `ENCRYPT_KEY` is required.
 
 Being a Users Management, a Database is required and in **scripts/nova_users.sql** you will find the associated MySQL dump for a users table.
 
 The **App\Controllers\Users** also implements a small private area for the authenticated User. The private area is a simple Dashboard and a Profile page, where the users have the ability to change their password.
 
-> **Important:** Nova's Authentication uses the new [Database API] and not the [Database Helper](Helpers\Database). If you choose to use the Nova Authentication, you would need to use the new Database API in the whole application and to not touch the Helpers\Database instances.
+> **Important:** Nova's Authentication uses the new [[Database API]] and not the [[Helpers\Database]]. If you choose to use the Nova Authentication, you would need to use the new Database API in the whole application and to not touch the Helpers\Database instances.
 
 ## Configuration
 
