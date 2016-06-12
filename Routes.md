@@ -3,13 +3,13 @@ Routing lets you create your own URL paths, based on the path you can load a clo
 ## Routing Set-up
 Namespaces are included in all classes now. A namespace is like a layer, adding a namespace to a class means there can be multiple classes with the same name as long as each class is in a different namespace.
 
-With routes the namespace is **Core\Router::** followed by the method call, typing out the namespace every time is long winded, thankfully short cuts can be created by creating an alias:
+With routes the namespace is **Routing\Router::** followed by the method call, typing out the namespace every time is long winded, thankfully short cuts can be created by creating an alias:
 
 ````php
-use Core\Router;
+use Routing\Router;
 ```
 
-By using the use keyword **Core\Router**, it can be referenced as **Router**.
+By using the use keyword **Routing\Router**, it can be referenced as **Router**.
 
 To define a route, call the static name **Router::** followed by either a post or a get (**'any'** can also be used to match both **post** and **get** requests) to match the HTTP action. Next, set the path to match and call a closure or a controller.
 
@@ -66,7 +66,7 @@ Router::any('blogsave', 'App\Controllers\Blog@savePost');
 ```
 
 ## Groups
-Groups routes are new to 3.0. Routes can now be placed in a group, which allows all routes within the group to inherit the group name.
+Group routes are new to 3.0. Routes can now be placed in a group, which allows all routes within the group to inherit the group name.
 
 ````php
 Router::group('admin', function() {
@@ -150,18 +150,6 @@ public function post($slug)
 }
 ```
 
-If no route is defined, you can call a custom callback, like:
-
-````php
-Router::error('Core\Error@index');
-```
-
-Finally to run the routes:
-
-````php
-Router::dispatch();
-```
-
 ### Optional Parameters
 New to 3.0 is allowing filters to be optional
 
@@ -176,26 +164,11 @@ Router::any('admin/(:any)(/(:any)(/(:any)(/(:any))))', 'App\Controllers\Demo@tes
 ### Full Example
 
 ````php
-use Core\Router;
+use Routing\Router;
 
 //define routes
 Router::get('', 'App\Controllers\Welcome@index');
 
 //call a controller in called users inside a admin folder inside the controllers folder
-Router::('admin/users', 'App\Controllers\\Admin\\Users@list');
-
-//if no route found
-Router::error('Error@index');
-
-//execute matched routes
-Router::dispatch();
+Router::('admin/users', 'App\Controllers\Admin\Users@list');
 ```
-
-## Classic Calls
-The classic router must be enabled within **app/Config.php**
-
-To call controllers and methods by their name and not a custom route can be done by calling the controller file name followed by the method. Any params are passed as keys to an array so only one param is used.
-
-For instance to call the welcome controller and a method called custom enter the URL http://example.com/welcome/custom
-
-To load the index method: http://example.com/welcome the /index is not needed, it would be called automatically.
