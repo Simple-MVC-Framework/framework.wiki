@@ -1,6 +1,4 @@
-For what they are good for, comparative with Controller's **before()** and **after()** methods?
-
-The Controller's [[Middleware]], aka **Controller Execution Flow** represents a High-Level processing API, executed by the requested Controller, when it is instantiated, its requested Method is known as being valid and callable, and working in the same flow as your wanted Method.
+The Controller's [[Middleware]], represents a High-Level processing API, executed by the requested Controller, when it is instantiated, its requested Method is known as being valid and callable, and working in the same flow as your wanted Method.
 
 The graph of The Controller Execution Flow is as follow:
 
@@ -44,7 +42,7 @@ WHERE the Route definition accepts an array as a second parameter and where the 
 
 Running this Route definition, the Routing will be known to apply the Filter with the name 'csrf' before the Controller execution, then on CSRF fault, the Filter's callback will be executed and we go very fast into a redirect.
 
-Like I said, it is possible to apply multiple Filters to a Route, using a string containing their name separated by character **'|' (pipe)**.
+It's possible to apply multiple Filters to a Route, using a string containing their name separated by character **'|' (pipe)**.
 
 Usually, we will want to add another two Route Filters and there is a more complex example:
 
@@ -96,7 +94,7 @@ Route::filter('guest', 'App\Helpers\Filters\User@isGuest');
 ```
 
 ### Improvements
-In another hand, this pull-request introduces an improved Method handling when the Routes are registered and a new Router command called **share()**, which permit to register multiple Routes all pointing to the same Controller. 
+An improved Method handling when the Routes are registered and a new Router command called **share()**, which permit to register multiple Routes all pointing to the same Controller. 
 
 For example:
 
