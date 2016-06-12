@@ -91,8 +91,8 @@ Session::keep(array('username', 'email'));
 
 The session "driver" defines where session data will be stored for each request. Nova ships with several great drivers out of the box:
 
-`file` - sessions will be stored in app/Storage/Sessions.
-`cookie` - sessions will be stored in secure, encrypted cookies.
-`database` - sessions will be stored in a database used by your application.
+- `file` - sessions will be stored in app/Storage/Sessions.
+- `cookie` - sessions will be stored in secure, encrypted cookies.
+- `database` - sessions will be stored in a database used by your application.
 
 > Note: The array driver is typically used for running unit tests, so no session data will be persisted.
