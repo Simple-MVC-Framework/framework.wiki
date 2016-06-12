@@ -1,6 +1,7 @@
 - [Introduction](#introduction)
 - [Configuration](#configuration)
 - [Storing Passwords](#storing-passwords)
+- [Authenticating Users](#authenticating-users)
 - [Basic Usage](#basic-usage)
 
 ## Introduction
