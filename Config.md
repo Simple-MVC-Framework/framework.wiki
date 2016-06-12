@@ -43,12 +43,32 @@ The following tells the framework what theme folder to use for views
 define('TEMPLATE','default');
 ```
 
-By default routing uses named routes that you set in **app/Routes.php**, optionally classic routes can be used (**controller/method/params**) to use classic routes comment out the top Router and use ClassicRouter
+Set the default language
+````
+define('LANGUAGE_CODE', 'en');
+````
 
-````php
-// Default Routing
-define('APPROUTER', '\Core\Router');
+set the application name:
+````
+define('SITETITLE', 'Nova');
+````
 
-// Classic Routing
-// define('APPROUTER', '\Core\ClassicRouter');
-```
+Set encryption key - used for encrypting cookies
+````
+define('ENCRYPT_KEY', '');
+````
+
+By default errors are logged but not displayed, to display them set this to true
+````
+Config::set('logger', array(
+    'displayErrors' => false,
+));
+````
+
+The default theme comes with a profiler, similar to browsers inspector to turn on:
+````
+Config::set('profiler', array(
+    'useForensics' => false,
+    'withDatabase' => false,
+));
+````
