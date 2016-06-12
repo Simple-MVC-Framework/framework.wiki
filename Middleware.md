@@ -1,9 +1,9 @@
-The middleware gives a single shot to the Views associated Hooks, into Controller, before executing the requested Method, and store the resulted data in a Views shared storage, from where is loaded and added for rendering execution. This style avoids multiple calling of those Hooks, as in for every rendering call.
+The middleware gives a single shot to the views associated into Controllers, before executing the requested Method, and store the resulted data in a Views shared storage, from where its loaded and added for rendering execution. This style avoids multiple calling of those Hooks, as in for every rendering call.
 
-In the **Core\View** is introduced a new Method, called "share", permitting to set data variables which are shared by any called rendering method. For example, it is possible to have:
+In the **Core\View** there is a Method, called "share", permitting to set data variables which are shared by any called rendering method. For example, it is possible to have:
 
 ````php
-View::share('title', 'Shiny Title');
+return View::share('title', 'Page Title');
 ```
 
 Making the variable **'title'** available in any rendering command. This command is also very useful, as being used by design to setup the data coming from the Hooks execution.
