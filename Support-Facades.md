@@ -11,7 +11,7 @@ Below you will find every facade and its underlying class. This is a useful tool
 |Auth|Auth\Guard|Auth|
 |Cookie|Cookie\CookieJar|Cookie|
 |Crypt|Crypt\Encrypter|Crypt|
-|Database|Database\Connection|DB|
+|DB|Database\Connection|DB|
 |Event|Events\Dispatcher|Event|
 |Hash|Support\Facades\Hash|Hash|
 |Input|Support\Facades\Input|Input|
