@@ -112,6 +112,7 @@ class Users extends Controller
 }
 
 Will match to app/Views/Users/Index.php
+```
 
 ### Methods
 To use a model in a controller, create a new instance of the model. The model can be placed directly in the models folder or in a sub folder, For example:
