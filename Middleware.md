@@ -18,7 +18,7 @@ A complex example of its chained usage can be:
 protected function before()
 {
     // Check if the User is authorized to use the requested Method.
-    switch ($this->method()) {
+    switch ($this->getMethod()) {
         case 'login':
         case 'forgot':
         case 'reset':
@@ -37,7 +37,7 @@ protected function before()
 protected function before()
 {
     // Check the CSRF token for select Methods over POST, e.g: add/edit/delete.
-    switch($this->method()) {
+    switch($this->getMethod()) {
         case 'index':
         case 'show':
             break;
@@ -63,7 +63,7 @@ protected function before()
     }
 
     //  
-    if($this->method() == 'files') {
+    if($this->getMethod() == 'files') {
         $params = $this->params();
 
         if(count($params) != 3) {
