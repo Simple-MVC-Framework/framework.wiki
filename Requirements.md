@@ -1,6 +1,6 @@
 **The framework requirements are limited.**
 
-- PHP 5.5 or greater.
+- PHP 5.6 or greater.
 - Apache Web Server or equivalent with mod rewrite support.
 - IIS with URL Rewrite module installed - [http://www.iis.net/downloads/microsoft/url-rewrite](http://www.iis.net/downloads/microsoft/url-rewrite)
 
