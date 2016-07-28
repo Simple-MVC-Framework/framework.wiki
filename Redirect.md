@@ -29,14 +29,14 @@ return Redirect::home();
 
 Create a new redirect response to the previous location.
 ````php
-return Redirect::back();
+return Redirect::back(302);
 ```
 
 **Redirect::refresh($status = 302, $headers = array())**
 
 Create a new redirect response to the current URI.
 ````php
-return Redirect::refresh();
+return Redirect::refresh(302);
 ```
 
 **Redirect::guest($path, $status = 302, $headers = array(), $secure = null)**
