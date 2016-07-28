@@ -3,7 +3,7 @@ PHPMailer is a third party class for sending emails, Full docs are available at 
 Make an alias:
 
 ````php
-use Helpers\PhpMailer\Mail;
+use Helpers\Mail;
 ```
 
 To use PHPMailer create a new instance of it:
@@ -22,6 +22,12 @@ $mail->subject('Important Email');
 $mail->body("<h1>Hey</h1><p>I like this <b>Bold</b> Text!</p>");
 $mail->send();
 ```
+
+To add attachments:
+
+````php
+$mail->addAttachment('relative/path/to/image');
+````
 
 To use gmail use at your own risk!! You must enable an option in order to allow to send email through gmail goto https://myaccount.google.com/security#connectedapps login and enable Allow access to less secure apps.
 
