@@ -170,5 +170,5 @@ use Routing\Router;
 Router::get('', 'App\Controllers\Welcome@index');
 
 //call a controller in called users inside a admin folder inside the controllers folder
-Router::('admin/users', 'App\Controllers\Admin\Users@list');
+Router::get('admin/users', 'App\Controllers\Admin\Users@list');
 ```
