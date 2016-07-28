@@ -14,11 +14,11 @@ return Response::make(json_encode($user), 200, array('header' => 'value'));
 return Response::json($data, 200, array('header' => 'value'));
 
 // Create a 404 response with data (will be directly obtained a shiny themed Error Page)
-return Response::error('404', array('message' => 'Not Found'));
+return Response::error('404', array('error' => 'Not Found'));
 ```
 
 It is also possible to use those Response instances in the Route Filters, in the case when the given Response will be sent to the browser and the further process will be skipped.
 
 To note that Response class was moved to Core considering as being now a vital part of Framework, for it to properly work, and is not an (optional) Helper.
 
-The new Response API permits further simplifications on Routing. For example, the command **Response::error()** is quite capable to display a themed/templated Error Page, without the help of an additional **"Error Controller"** or other **"callbacks"**.
+The new Response API permits further simplifications on Routing.
