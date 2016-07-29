@@ -171,6 +171,8 @@ If your controller action contains multiple words, you may access the action usi
 public function getAdminProfile() {}
 ```
 
+Methods can take up to 7 params, if more are needed create a specific route in Routes.php
+
 ## Routing Filters
 Routes can also use filters to dynamically pass values to the controller / closure, there are 3 filters:
 
