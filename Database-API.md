@@ -39,6 +39,14 @@ $prefix = DB::getTablePrefix();
 $data = DB::select("SELECT * FROM {$prefix}users");
 ```
 
+## Multiple connections
+
+Connect to a different database by passing the connection name to connection() the connections are setup in **app/Config/Database.php**
+
+````php
+DB::connection('mysql')->table('users')->get();
+````
+
 Commands for **insert/update/delete** are available.
 
 To note that the **Database\Connection** fetches the data into objects or an array of objects.
