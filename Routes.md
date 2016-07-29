@@ -128,9 +128,9 @@ Router::resource('admin/categories', 'App\Controllers\Admin\Categories');
 Router::resource('admin/articles', 'App\Controllers\Admin\Articles');
 ```
 
-## Routing Controller
+## Implicit Controllers
 
-Routing controller allows you to easily define a single route to handle every action in a controller. 
+An Implicit Controller allows you to easily define a single route to handle every action in a controller. 
 
 First, define the route using the Route::controller method:
 ```php
