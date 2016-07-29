@@ -128,6 +128,49 @@ Router::resource('admin/categories', 'App\Controllers\Admin\Categories');
 Router::resource('admin/articles', 'App\Controllers\Admin\Articles');
 ```
 
+## Routing Controller
+
+Routing controller allows you to easily define a single route to handle every action in a controller. 
+
+First, define the route using the Route::controller method:
+```php
+Route::controller('users', 'App\Controllers\Users');
+```
+
+The `Route::controller()` method accepts two arguments. The first is the base URI the controller handles, while the second is the class name of the Controller. Next, just add methods to your Controller, prefixed with the HTTP verb they respond to: (get / post / any) 
+
+```php
+class App\Controllers;
+
+use Core\Controller;
+
+class Users extends Controller 
+{
+    public function getIndex()
+    {
+        //
+    }
+
+    public function postProfile()
+    {
+        //
+    }
+
+    public function anyLogin()
+    {
+        //
+    }
+
+}
+```
+The index methods will respond to the root URI handled by the Controller, which, in this case, is users.
+
+If your controller action contains multiple words, you may access the action using hyphan - syntax in the URI. For example, the following controller action on our **App\Controllers\Users** would respond to the users/admin-profile URI:
+
+```php
+public function getAdminProfile() {}
+```
+
 ## Routing Filters
 Routes can also use filters to dynamically pass values to the controller / closure, there are 3 filters:
 
