@@ -302,15 +302,15 @@ To determine if a given model instance has been soft deleted, you may use the `t
 <a name="timestamps"></a>
 ## Timestamps
 
-By default, ORM will maintain the `created_at` and `updated_at` columns on your database table automatically. Simply add these `timestamp` columns to your table and ORM will take care of the rest. If you do not wish for ORM to maintain these columns, add the following property to your model:
+By default timestamps are off to use the `created_at` and `updated_at` columns on your database table. Simply add these `timestamp` columns to your table. To use add the following property to your model:
+
+The created_at should have a default of CURRENT_TIMESTAMP in your table schema.
 
 #### Disabling Auto Timestamps
 ```php
     class User extends \Database\ORM\Model {
 
-        protected $table = 'users';
-
-        public $timestamps = false;
+        public $timestamps = true;
 
     }
 ```
