@@ -64,17 +64,21 @@ Sometimes you may wish to throw an exception if a model is not found, allowing y
 ```php
     $model = User::findOrFail(1);
 
+    //another example
     $model = User::where('votes', '>', 100)->firstOrFail();
 ```
-To register the error handler, listen for the `ModelNotFoundException`
-```php
-    use Illuminate\Database\ORM\ModelNotFoundException;
 
-    App::error(function(ModelNotFoundException $e)
-    {
-        return Response::make('Not Found', 404);
-    });
+To register the error handler, listen for the `ModelNotFoundException` add this to app/Boot/Global.php
+
+```php
+use Database\ORM\ModelNotFoundException;
+
+App::error(function(ModelNotFoundException $e)
+{
+    return Response::make('Not Found', 404);
+});
 ```
+
 #### Querying Using ORM Models
 ```php
     $users = User::where('votes', '>', 100)->take(10)->get();
