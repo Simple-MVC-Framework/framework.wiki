@@ -10,7 +10,7 @@
 ## Introduction
 A simple but powerful Validation Engine, in a Laravel-esque style.
 
-Its **Validation Rules** and the basic usage are similar with **Nova\Validation v4.x**, but no Files Validation support.
+Its **Validation Rules** and the basic usage are similar with **Laravel\Validation v4.x**, but no Files Validation support.
 
 > To note that it uses the new **Database API** for verification of data presence in the Database. If you use this Validation, you MUST use the new **Database API** in the entire application, and NOT the variant given by **Helpers\Database**.
 
