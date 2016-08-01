@@ -12,13 +12,13 @@ To note that additional Route Filters are also added to support this reference i
 
 Being a Users Management, a Database is required and in **scripts/nova_users.sql** you will find the associated MySQL dump for a users table.
 
-The **App\Controllers\Users** also implements a small private area for the authenticated User. The private area is a simple Dashboard and a Profile page, where the users have the ability to change their password.
+The **App\Modules\Users** also implements a small private area for the authenticated User. The private area is a simple Dashboard and a Profile page, where the users have the ability to change their password.
 
 > **Important:** Nova's Authentication uses the new [[Database API]] and not the [[Helpers\Database]]. If you choose to use the Nova Authentication, you would need to use the new Database API in the whole application and to not touch the Helpers\Database instances.
 
 ## Configuration
 
-Nova aims to make implementing authentication very simple. In fact, almost everything is configured for you out of the box. The authentication configuration file is located at **app/Config/Auth.php**, which contains several well documented options for tweaking the behavior of the authentication facilities.
+Nova aims to make implementing authentication very simple. In fact, almost everything is configured for you out of the box. The authentication configuration file is located at **app/Config/Auth.php**, which contains several well documented options for tweaking the behaviour of the authentication facilities.
 
 By default, Nova includes a User model in your **app/Models** directory which may be used with the default `extended` authentication driver, which uses `Database\ORM`.
 
@@ -45,7 +45,7 @@ if (Hash::check('secret', $hashedPassword))
 ```php
 if (Hash::needsRehash($hashed))
 {
-    $hashed = Hash::make('secret');
+    $hashed = Hash::make($hashed);
 }
 ```
 
@@ -87,7 +87,7 @@ if (Auth::attempt(array('email' => $email, 'password' => $password), true))
 ```
 > Note: If the attempt method returns true, the user is considered logged into the application.
 
-#### Determining If User Authed Via Remember
+#### Determining If User Authenticated Via Remember
 
 If you are "remembering" user logins, you may use the `viaRemember` method to determine if the user was authenticated using the "remember me" cookie:
 
@@ -144,7 +144,7 @@ if (Auth::validate($credentials))
 
 #### Logging A User In For A Single Request
 
-You may also use the `once` method to log a user into the application for a single request. No sessions or cookies will be utilized.
+You may also use the `once` method to log a user into the application for a single request. No sessions or cookies will be utilised.
 
 ```php
 if (Auth::once($credentials))
