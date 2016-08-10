@@ -64,3 +64,19 @@ if($response !== null) {
     // Do something with $response
 }
 ```
+
+### Ordering Events
+
+Events can be order when using Event::listen by passing a third param of priority. It defaults to 0 the idea being the higher the number the higher priority is has.
+
+````
+Event::listen('modules', function(){
+	echo '<li><a href="'.site_url('admin/sidebars').'"><i class="fa fa-cubes"></i> Sidebars</a></li>';
+}, 2);
+
+Event::listen('modules', function(){
+	echo '<li><a href="'.site_url('admin/widgets').'"><i class="fa fa-cubes"></i> Widgets</a></li>';
+}, 1);
+````
+
+This will result in Sidebars coming before Widgets due to the higher priority number.
