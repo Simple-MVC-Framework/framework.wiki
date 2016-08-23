@@ -107,7 +107,7 @@ class Users extends Controller
 {
     public function index()
     {
-      return $this->getView()->shares('title', 'The Title');
+      return $this->getViews()->shares('title', 'The Title');
     }
 }
 
