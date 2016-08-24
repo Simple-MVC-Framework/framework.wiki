@@ -83,6 +83,15 @@ Input::old('username');
 $file = Input::file('photo');
 ```
 
+#### Get uploaded file from an array by calling it's index dot notation:
+````php
+$file = Input::file('photo.0');
+````
+OR
+````php
+$file = Input::file('photo.1');
+````
+
 #### Determining If A File Was Uploaded
 ```php
 if (Input::hasFile('photo'))
