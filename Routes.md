@@ -183,7 +183,7 @@ Routes can also use filters to dynamically pass values to the controller / closu
 To use a filter place the filter inside parenthesis and use a colon inside route path.
 
 ````php
-Router::get('blog/(:any)', 'App\Controllers\Blog@post');
+Route::get('blog/(:any)', 'App\Controllers\Blog@post');
 ```
 
 Would get past to **app/Controllers/Blog.php** anything after **blog/** will be passed to post method.
@@ -203,17 +203,46 @@ Filters which are written like **(:any)** are required to match the route but wr
 This route supplied with Nova has one filter that is required then a further 3 optional filters. Multiple filters should be inside the first parenthesis.
 
 ````php
-Router::any('admin/(:any)(/(:any)(/(:any)(/(:any))))', 'App\Controllers\Demo@test');
+Route::any('admin/(:any)(/(:any)(/(:any)(/(:any))))', 'App\Controllers\Demo@test');
 ```
 
-### Full Example
+## Named Parameters
+
+Alternatively, instead of using the Route Filters above, you may also use **Named Parameters**. 
+
+Route parameters are always encased within `{}` braces and should consist of alphabetic characters. Route parameters may not contain a `( - )` character. Use an underscore `( _ )` instead.
+
+Occasionally, you may need to specify a route parameter, but make the presence of that route parameter optional. You may do so by placing a `?` mark after the parameter name.
 
 ````php
-use Routing\Router;
+Route::get('request/{param1}/{param2?}', 'Demos@request');
+```
 
-//define routes
-Router::get('', 'App\Controllers\Welcome@index');
+You may also use Regular Expression Route Constraints, the below contraint will only allow numerical values for the id, using regex.
 
-//call a controller in called users inside a admin folder inside the controllers folder
-Router::get('admin/users', 'App\Controllers\Admin\Users@list');
+````php
+Route::get('request/{id}', 'Demos@request')
+    ->where('id', '[0-9]+');
+```
+
+If you have multiple parameters with contraints, you may pass an array to the `where()` method.
+
+````php
+Route::get('request/{id}/{name}', 'Demos@request')
+    ->where([
+        'id' => '[0-9]+', 
+        'name' => '[a-z]+'
+    ]);
+```
+
+> **Please Note:** the `where()` method is not available on Unnamed Parameters.
+
+If you wanted to set a default value to a named parameter, you may also use the `defaults()` method:
+
+````php
+Route::get('request/{id}/{name?}', 'Demos@request')
+    ->defaults([
+        'id' => 0,
+        'name' => NULL
+    ]);
 ```
