@@ -246,3 +246,5 @@ Route::get('request/{id}/{name?}', 'Demos@request')
         'name' => NULL
     ]);
 ```
+
+> **Please Note:** the `defaults()` method is not available on Unnamed Parameters.
